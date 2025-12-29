@@ -5,7 +5,7 @@ import java.time.LocalDate;
 public class Task {
     //Fields
     private String taskName;
-    private String Subject;
+    private String subject;
     private LocalDate dueDate;
     private boolean isCompleted;
 
@@ -15,9 +15,9 @@ public class Task {
     }
 
     //Parammeterized Constructor
-    public Task(String taskName, String Subject, LocalDate duDate){
+    public Task(String taskName, String subject, LocalDate duDate){
         this.taskName = taskName;
-        this.Subject = Subject;
+        this.subject = subject;
         this.dueDate = dueDate;
         this.isCompleted = false;
     }
@@ -28,7 +28,7 @@ public class Task {
         return taskName;
     }
     public String getSubjectName(){
-        return Subject;
+        return subject;
     }
     public LocalDate getDueDate(){
         return dueDate;
@@ -51,7 +51,7 @@ public class Task {
             System.out.println("Task name cannot be empty.");
             return;
         }
-        this.Subject = newSub;
+        this.subject = newSub;
     }
     public void setDueDate(LocalDate newDueDate){
         this.dueDate = newDueDate;
