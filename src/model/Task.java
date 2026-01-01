@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 public class Task {
     //Fields
+    private int id;
     private String taskName;
     private String subject;
     private LocalDate dueDate;
@@ -15,7 +16,8 @@ public class Task {
     }
 
     //Parammeterized Constructor
-    public Task(String taskName, String subject, LocalDate duDate){
+    public Task(int id, String taskName, String subject, LocalDate dueDate){
+        this.id=id;
         this.taskName = taskName;
         this.subject = subject;
         this.dueDate = dueDate;
@@ -36,21 +38,16 @@ public class Task {
     public boolean isCompleted(){
         return isCompleted;
     }
+    public int getId(){
+        return id;
+    }
 
     //Setters
 
     public void setTaskName(String newname){
-        if(newname==null || newname.trim().isEmpty()){
-            System.out.println("Task name cannot be empty.");
-            return;
-        }
         this.taskName = newname;
     }
     public void setSubject(String newSub){
-        if(newSub==null || newSub.trim().isEmpty()){
-            System.out.println("Task name cannot be empty.");
-            return;
-        }
         this.subject = newSub;
     }
     public void setDueDate(LocalDate newDueDate){
@@ -58,6 +55,16 @@ public class Task {
     }
     public void setCompleted(boolean Completed){
         this.isCompleted = Completed;
+    }
+
+    @Override
+    public String toString(){
+        return "ID: "+id+
+               "TaskName: " + taskName+
+               ", Subject: " + subject+
+               ", DueDate: " + dueDate+
+               ", Status: " + (isCompleted? "Completed":"Pending");
+
     }
 
 
