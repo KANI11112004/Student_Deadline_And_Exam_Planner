@@ -60,7 +60,7 @@ public class Task {
     @Override
     public String toString(){
         return "ID: "+id+
-               "TaskName: " + taskName+
+               ", TaskName: " + taskName+
                ", Subject: " + subject+
                ", DueDate: " + dueDate+
                ", Status: " + (isCompleted? "Completed":"Pending");

@@ -50,7 +50,7 @@ public class Exam {
     @Override
     public String toString(){
         return "ID: "+ id+
-               "Subject: " + subject+
+               ", Subject: " + subject+
                ", ExamType: "+examType+
                ", ExamDate: "+examDate;
                
