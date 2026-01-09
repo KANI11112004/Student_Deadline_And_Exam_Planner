@@ -53,7 +53,7 @@ public class Main {
                     break;
 
                 case 2:
-                    // View All
+                    // View All tasks
                     if (plannerService.getAllTasks().isEmpty()) {
                         System.out.println("No tasks available.");
                     } else {
@@ -64,7 +64,7 @@ public class Main {
                     break;
 
                 case 3:
-                    // Update
+                    // Update task
                     System.out.print("Enter task ID to update: ");
                     int updateId = sc.nextInt();
                     sc.nextLine();
@@ -84,7 +84,7 @@ public class Main {
                     if (updated) {
                         System.out.println("Task updated successfully.");
                     } else {
-                        System.out.println("Task not found.");
+                        System.out.println("Task could not be updated.");
                     }
                     break;
 
@@ -104,7 +104,7 @@ public class Main {
                     break;
 
                 case 5:
-                    // Delete
+                    // Delete Task
                     System.out.print("Enter task ID to delete: ");
                     int deleteId = sc.nextInt();
                     sc.nextLine();
@@ -119,6 +119,7 @@ public class Main {
                     break;
 
                 case 6:
+                    //Add Exam
                     System.out.print("Subject: ");
                     String examSubject = sc.nextLine();
 
@@ -139,6 +140,7 @@ public class Main {
                     break;
 
                 case 7:
+                    //View All Exams
                     if (plannerService.getAllEXams().isEmpty()) {
                         System.out.println("No exams scheduled.");
                     } else {
@@ -149,6 +151,7 @@ public class Main {
                     break;
 
                 case 8:
+                    //Update Exam
                     System.out.print("Enter exam ID to update: ");
                     int examUpdateId = sc.nextInt();
                     sc.nextLine();
@@ -168,11 +171,12 @@ public class Main {
                     if (examUpdated) {
                         System.out.println("Exam updated successfully.");
                     } else {
-                        System.out.println("Exam not found.");
+                        System.out.println("Updation failed!");
                     }
                     break;
 
                 case 9:
+                    //Delete Exam
                     System.out.print("Enter exam ID to delete: ");
                     int examDeleteId = sc.nextInt();
                     sc.nextLine();
