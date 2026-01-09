@@ -33,22 +33,22 @@ This project is designed with a **clear separation of concerns** and is planned 
 ---
 
 ## 🏗️ Project Structure
-
-Student-Planner/
-│
-├── src/
-│ ├── model/
-│ │ ├── Task.java # Task entity
-│ │ └── Exam.java # Exam entity
-│ │
-│ ├── service/
-│ │ └── PlannerService.java # Business logic & CRUD operations
-│ │
-│ └── Main.java # Console UI & user interaction
-│
-├── README.md
-└── LICENSE
-
+<br>
+Student-Planner/<br>
+│<br>
+├── src/<br>
+│ ├── model/<br>
+│ │ ├── Task.java # Task entity<br>
+│ │ └── Exam.java # Exam entity<br>
+│ │<br>
+│ ├── service/<br>
+│ │ └── PlannerService.java # Business logic & CRUD operations<br>
+│ │<br>
+│ └── Main.java # Console UI & user interaction<br>
+│<br>
+├── README.md<br>
+└── LICENSE<br>
+<br>
 
 ---
 
