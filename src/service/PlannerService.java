@@ -25,11 +25,18 @@ public class PlannerService {
         nextExamId = 1;
     }
 
+    //Helper Method
+    private boolean isValidDate(LocalDate date){
+        return !date.isBefore(LocalDate.now());
+    }
+
     // Add Tasks
     public boolean addTask(String taskName, String subject, LocalDate dueDate) {
-        if (dueDate.isBefore(LocalDate.now())) {
+        if(!isValidDate(dueDate)){
+            System.out.println("Invalid due date...cannot be in the past.");
             return false;
         }
+
         Task newTask = new Task(nextTaskId, taskName, subject, dueDate);
         tasks.add(newTask);
         nextTaskId++;
@@ -58,7 +65,8 @@ public class PlannerService {
             return false;
         }
 
-        if (newDueDate.isBefore(LocalDate.now())) {
+        if(!isValidDate(newDueDate)){
+            System.out.println("Invalid due date...cannot be in the past.");
             return false;
         }
 
@@ -91,7 +99,8 @@ public class PlannerService {
 
     // Add Exam
     public boolean addExam(String subject, String examType, LocalDate dueExamDate) {
-        if (dueExamDate.isBefore(LocalDate.now())) {
+        if(!isValidDate(dueExamDate)){
+            System.out.println("Invalid due date...cannot be in the past.");
             return false;
         }
         Exam exam = new Exam(nextExamId, subject, examType, dueExamDate);
@@ -121,7 +130,8 @@ public class PlannerService {
         if (exam == null)
             return false;
 
-        if (newExamDate.isBefore(LocalDate.now())) {
+        if(!isValidDate(newExamDate)){
+            System.out.println("Invalid due date...cannot be in the past.");
             return false;
         }
 

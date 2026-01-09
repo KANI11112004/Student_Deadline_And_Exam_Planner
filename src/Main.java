@@ -47,7 +47,7 @@ public class Main {
                     if (added) {
                         System.out.println("Task added successfully.");
                     } else {
-                        System.out.println("Invalid due date. Cannot be in the past.");
+                        System.out.println("Task not added.");
                     }
 
                     break;
@@ -133,7 +133,7 @@ public class Main {
                     if (addedExam) {
                         System.out.println("Exam added successfully.");
                     } else {
-                        System.out.println("Invalid exam date. Cannot be in the past.");
+                        System.out.println("Exam cannot be added.");
                     }
 
                     break;
