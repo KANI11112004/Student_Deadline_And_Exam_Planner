@@ -18,8 +18,8 @@ public class PlannerService {
 
     //Default Constructor
     public PlannerService(){
-        List<Task> tasks = new ArrayList<>();
-        List<Exam> exams = new ArrayList<>();
+        tasks = new ArrayList<>();
+        exams = new ArrayList<>();
         nextTaskId=1;
         nextExamId=1;
     }
@@ -88,5 +88,51 @@ public class PlannerService {
         return true;
     }
 
+    //Add Exam
+    public boolean addExam(int id, String examSubject, String examType, LocalDate examDate){
+        if(!isValidDate(examDate)){
+            return false;
+        }
 
+        Exam exam = new Exam(nextExamId,examSubject,examType,examDate);
+        exams.add(exam);
+        return true;
+    }
+    //Read all exams
+    public List<Exam> readAllExams(){
+        return exams;
+    }
+    //Read exam by id
+    public Exam getExamById(int id){
+        for(Exam exam: exams){
+            if(exam.getId()==id){
+                return exam;
+            }
+        }
+        return null;
+    }
+    //Update Exam
+    public boolean updateExam(int id, String newExamSubject, String newExamType, LocalDate newExamDate){
+        if(!isValidDate(newExamDate)){
+            return false;
+        }
+        Exam exam = getExamById(id);
+        if(exam==null){
+            return false;
+        }
+
+        exam.setExamSubject(newExamSubject);
+        exam.setExamType(newExamType);
+        exam.setExamDate(newExamDate);
+        return true;
+    }
+    //Delete Exam
+    public boolean deleteExam(int id){
+        Exam exam = getExamById(id);
+        if(exam==null){
+            return false;
+        }
+        exams.remove(exam);
+        return true;
+    }
 }
