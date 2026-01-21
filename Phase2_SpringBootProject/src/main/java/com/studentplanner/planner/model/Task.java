@@ -1,0 +1,67 @@
+package com.studentplanner.planner.model;
+
+import java.time.LocalDate;
+
+public class Task {
+    //Fields
+    private int id;
+    private String taskName;
+    private String subject;
+    private LocalDate dueDate;
+    private boolean isCompleted;
+
+    //Default Constructor
+    public Task(){
+        this.isCompleted=false;
+    }
+
+    //Parameterised Constructor
+    public Task(int id, String taskName, String subject, LocalDate dueDate){
+        this.id=id;
+        this.taskName=taskName;
+        this.subject=subject;
+        this.dueDate=dueDate;
+        this.isCompleted=false;
+    }
+
+    //Getters
+    public int getId(){
+        return id;
+    }
+    public String getTaskName(){
+        return taskName;
+    }
+    public String getSubject(){
+        return subject;
+    }
+    public LocalDate getDueDate(){
+        return dueDate;
+    }
+    public boolean isCompleted(){
+        return isCompleted;
+    }
+
+    //Setters
+    public void setTaskName(String newTaskName){
+        this.taskName=newTaskName;
+    }
+    public void setSubject(String newSubject){
+        this.subject=newSubject;
+    }
+    public void setDate(LocalDate newDate){
+        this.dueDate=newDate;
+    }
+    public void setCompleted(boolean Completed){
+        this.isCompleted=Completed;
+    }
+
+    @Override
+    public String toString(){
+        return "Id: "+id+ 
+               ", TaskName: "+taskName+
+               ", Subject: "+subject+
+               ", DueDate: "+dueDate+
+               ", Status: "+ (isCompleted? "Completed":"Pending");
+    }
+    
+}
