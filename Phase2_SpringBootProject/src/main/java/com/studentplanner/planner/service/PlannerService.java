@@ -1,5 +1,7 @@
 package com.studentplanner.planner.service;
 
+import org.springframework.stereotype.Service;
+
 import com.studentplanner.planner.model.Exam;
 import com.studentplanner.planner.model.Task;
 
@@ -7,21 +9,17 @@ import java.util.List;
 import java.util.ArrayList;
 import java.time.LocalDate;
 
+@Service
 public class PlannerService {
     //Collections
     private List<Task> tasks;
     private List<Exam> exams;
 
-    //Auto-increment IDs
-    private int nextTaskId;
-    private int nextExamId;
 
     //Default Constructor
     public PlannerService(){
         tasks = new ArrayList<>();
         exams = new ArrayList<>();
-        nextTaskId=1;
-        nextExamId=1;
     }
 
     //Helper Method
@@ -32,14 +30,9 @@ public class PlannerService {
         return true;
     }
     //Add Tasks
-    public boolean addTask(int id, String taskName, String subject, LocalDate dueDate){
-        if(!isValidDate(dueDate)){
-            return false;
-        }
-        Task task = new Task(nextTaskId,taskName,subject,dueDate);
+    public Task addTask(Task task){
         tasks.add(task);
-        nextTaskId++;
-        return true;
+        return task;
     }
     //Read All Tasks
     public List<Task> getAllTasks(){
@@ -89,14 +82,9 @@ public class PlannerService {
     }
 
     //Add Exam
-    public boolean addExam(int id, String examSubject, String examType, LocalDate examDate){
-        if(!isValidDate(examDate)){
-            return false;
-        }
-
-        Exam exam = new Exam(nextExamId,examSubject,examType,examDate);
+    public Exam addExam(Exam exam){
         exams.add(exam);
-        return true;
+        return exam;
     }
     //Read all exams
     public List<Exam> readAllExams(){
