@@ -77,38 +77,7 @@ Student-Planner/<br>
 ## 🛠️ Technologies Used
 
 - **Java (Core Java)**
-- `java.util` (List, ArrayList, Scanner)
-- `java.time.LocalDate`
-- Object-Oriented Programming concepts:
-  - Encapsulation
-  - Abstraction
-  - Separation of concerns
 
----
-
-## ⚠️ Limitations (Current Phase)
-
-- Data is stored **in-memory only**
-- All tasks and exams are lost when the program exits
-- No database or file persistence (planned in next phase)
-
----
-
-## 🔮 Future Roadmap
-
-**Phase 2**
-- Convert business logic into a **Spring Boot backend**
-- REST APIs for task and exam management
-
-**Phase 3**
-- Add database support (MySQL/PostgreSQL)
-- Implement persistence with JPA/Hibernate
-
-**Phase 4**
-- Build a frontend (React / Angular)
-- Convert into a **full-stack student planner application**
-
----
 
 ## 🎯 Learning Outcome
 
