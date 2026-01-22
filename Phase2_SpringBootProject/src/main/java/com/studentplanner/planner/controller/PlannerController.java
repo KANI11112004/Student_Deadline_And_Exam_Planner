@@ -16,12 +16,14 @@ public class PlannerController {
     }
 
     //AddTask
+
     @PostMapping("/tasks")
     public Task addTask(@RequestBody Task task){
         return plannerService.addTask(task);
     }
 
     //Get all tasks
+    
     @GetMapping("/tasks")
     public List<Task> getAllTasks(){
         return plannerService.getAllTasks();

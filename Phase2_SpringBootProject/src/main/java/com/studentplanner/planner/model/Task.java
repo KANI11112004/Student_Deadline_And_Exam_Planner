@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 public class Task {
     //Fields
-    private int id;
+    private Integer id;
     private String taskName;
     private String subject;
     private LocalDate dueDate;
@@ -16,7 +16,7 @@ public class Task {
     }
 
     //Parameterised Constructor
-    public Task(int id, String taskName, String subject, LocalDate dueDate){
+    public Task(Integer id, String taskName, String subject, LocalDate dueDate){
         this.id=id;
         this.taskName=taskName;
         this.subject=subject;
@@ -25,7 +25,7 @@ public class Task {
     }
 
     //Getters
-    public int getId(){
+    public Integer getId(){
         return id;
     }
     public String getTaskName(){
