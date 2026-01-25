@@ -11,15 +11,20 @@ import java.time.LocalDate;
 
 @Service
 public class PlannerService {
-    //Collections
+    //Collections and Id
     private List<Task> tasks;
     private List<Exam> exams;
+    private int nextTaskId;
+    private int nextExamId;
 
 
     //Default Constructor
     public PlannerService(){
         tasks = new ArrayList<>();
         exams = new ArrayList<>();
+        this.nextTaskId=1;
+        this.nextExamId=1;
+
     }
 
     //Helper Method
@@ -31,8 +36,10 @@ public class PlannerService {
     }
     //Add Tasks
     public Task addTask(Task task){
-        tasks.add(task);
-        return task;
+        Task taskWithId = new Task(nextTaskId,task.getTaskName(), task.getSubject(), task.getDueDate());
+        nextTaskId++;
+        tasks.add(taskWithId);
+        return taskWithId;
     }
     //Read All Tasks
     public List<Task> getAllTasks(){
