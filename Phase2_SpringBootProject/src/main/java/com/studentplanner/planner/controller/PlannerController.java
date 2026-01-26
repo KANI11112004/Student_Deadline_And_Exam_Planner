@@ -27,5 +27,22 @@ public class PlannerController {
         return plannerService.getAllTasks();
     }
 
-    
+    //Get Task by Id
+    @GetMapping("/tasks/{id}")
+    public Task getTaskById(@PathVariable int id){
+        return plannerService.getTastById(id);
+    }
+
+    //Update Task
+    @PutMapping("/tasks/{id}")
+    public Task updateTask(@PathVariable int id, @RequestBody Task updatedTask){
+        return plannerService.updateTask(id,updatedTask);
+    }
+
+    //Delete Task
+    @DeleteMapping("/tasks/{id}")
+    public String deleteTask(@PathVariable int id){
+        return plannerService.deleteTask(id);
+    }
+
 }

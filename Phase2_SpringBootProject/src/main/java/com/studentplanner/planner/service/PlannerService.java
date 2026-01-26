@@ -55,19 +55,13 @@ public class PlannerService {
         return null;
     }
     //Update Task
-    public boolean updateTask(int id, String newTaskName, String newSubject, LocalDate newDueDate){
+    public Task updateTask(int id, Task updatedTask){
         Task task = getTastById(id);
-        if(!isValidDate(newDueDate)){
-            return false;
-        }
-        if(task==null){
-            return false;
-        }
-
-        task.setTaskName(newTaskName);
-        task.setSubject(newSubject);
-        task.setDate(newDueDate);
-        return true;
+    
+        task.setTaskName(updatedTask.getTaskName());
+        task.setSubject(updatedTask.getSubject());
+        task.setDate(updatedTask.getDueDate());
+        return task;
     }
     //Mark as Completed
     public boolean markAsCompleted(int id){
@@ -79,19 +73,21 @@ public class PlannerService {
         return true;
     }
     //Delete Task
-    public boolean deleteTask(int id){
+    public String deleteTask(int id){
         Task task = getTastById(id);
         if(task==null){
-            return false;
+            return "Task not found.";
         }
         tasks.remove(task);
-        return true;
+        return "Task deleted successfully.";
     }
 
     //Add Exam
     public Exam addExam(Exam exam){
-        exams.add(exam);
-        return exam;
+        Exam examWithId = new Exam(nextExamId,exam.getExamSubject(),exam.getExamType(),exam.getExamDate());
+        nextExamId++;
+        exams.add(examWithId);
+        return examWithId;
     }
     //Read all exams
     public List<Exam> readAllExams(){
