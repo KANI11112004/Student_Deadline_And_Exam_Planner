@@ -103,27 +103,21 @@ public class PlannerService {
         return null;
     }
     //Update Exam
-    public boolean updateExam(int id, String newExamSubject, String newExamType, LocalDate newExamDate){
-        if(!isValidDate(newExamDate)){
-            return false;
-        }
+    public Exam updateExam(int id, Exam updatedExam){
         Exam exam = getExamById(id);
-        if(exam==null){
-            return false;
-        }
 
-        exam.setExamSubject(newExamSubject);
-        exam.setExamType(newExamType);
-        exam.setExamDate(newExamDate);
-        return true;
+        exam.setExamSubject(updatedExam.getExamSubject());
+        exam.setExamType(updatedExam.getExamType());
+        exam.setExamDate(updatedExam.getExamDate());
+        return exam;
     }
     //Delete Exam
-    public boolean deleteExam(int id){
+    public String deleteExam(int id){
         Exam exam = getExamById(id);
         if(exam==null){
-            return false;
+            return "Exam not listed";
         }
         exams.remove(exam);
-        return true;
+        return "Exam removed from the list.";
     }
 }
