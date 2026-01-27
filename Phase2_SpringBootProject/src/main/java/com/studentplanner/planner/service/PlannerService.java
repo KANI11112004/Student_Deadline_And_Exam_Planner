@@ -7,7 +7,6 @@ import com.studentplanner.planner.model.Task;
 
 import java.util.List;
 import java.util.ArrayList;
-import java.time.LocalDate;
 
 @Service
 public class PlannerService {
@@ -27,13 +26,6 @@ public class PlannerService {
 
     }
 
-    //Helper Method
-    private boolean isValidDate(LocalDate dueDate){
-        if(dueDate.isBefore(LocalDate.now())){
-            return false;
-        }
-        return true;
-    }
     //Add Tasks
     public Task addTask(Task task){
         Task taskWithId = new Task(nextTaskId,task.getTaskName(), task.getSubject(), task.getDueDate());
