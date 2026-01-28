@@ -1,7 +1,7 @@
 package com.studentplanner.planner.controller;
 
 import com.studentplanner.planner.model.Task;
-import com.studentplanner.planner.service.PlannerService;
+import com.studentplanner.planner.service.TaskService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -9,39 +9,39 @@ import java.util.List;
 @RestController
 @RequestMapping("/tasks")
 public class TaskController {
-    private final PlannerService plannerService;
+    private final TaskService taskService;
 
-    public TaskController(PlannerService plannerService){
-        this.plannerService=plannerService;
+    public TaskController(TaskService taskService){
+        this.taskService=taskService;
     }
 
     //AddTask
     @PostMapping
     public Task addTask(@RequestBody Task task){
-        return plannerService.addTask(task);
+        return taskService.addTask(task);
     }
 
     //Get all tasks
     @GetMapping
     public List<Task> getAllTasks(){
-        return plannerService.getAllTasks();
+        return taskService.getAllTasks();
     }
 
     //Get Task by Id
     @GetMapping("/{id}")
     public Task getTaskById(@PathVariable int id){
-        return plannerService.getTastById(id);
+        return taskService.getTastById(id);
     }
 
     //Update Task
     @PutMapping("/{id}")
     public Task updateTask(@PathVariable int id, @RequestBody Task updatedTask){
-        return plannerService.updateTask(id,updatedTask);
+        return taskService.updateTask(id,updatedTask);
     }
 
     //Delete Task
     @DeleteMapping("/{id}")
     public String deleteTask(@PathVariable int id){
-        return plannerService.deleteTask(id);
+        return taskService.deleteTask(id);
     }
 }
