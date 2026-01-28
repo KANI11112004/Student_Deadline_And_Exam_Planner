@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import com.studentplanner.planner.model.Task;
 import java.util.List;
 import java.util.ArrayList;
+import java.time.LocalDate;
 
 @Service
 public class TaskService {
@@ -19,8 +20,32 @@ public class TaskService {
 
     }
 
+    //Helper Method
+    private void validateTask(Task task){
+        if(task==null){
+            throw new IllegalArgumentException("Task cannot be null.");
+        }
+
+        if(task.getTaskName()==null || task.getTaskName().trim().isEmpty()){
+            throw new IllegalArgumentException("Task name is required.");
+        }
+
+        if(task.getSubject()==null || task.getSubject().trim().isEmpty()){
+            throw new IllegalArgumentException("Subject is required.");
+        }
+
+        if(task.getDueDate()==null){
+            throw new IllegalArgumentException("Due date is required.");
+        }
+
+        if(task.getDueDate().isBefore(LocalDate.now())){
+            throw new IllegalArgumentException("Due date cannot be in the past.");
+        }
+    }
+
     //Add Tasks
     public Task addTask(Task task){
+        validateTask(task);
         Task taskWithId = new Task(nextTaskId,task.getTaskName(), task.getSubject(), task.getDueDate());
         nextTaskId++;
         tasks.add(taskWithId);
@@ -41,6 +66,7 @@ public class TaskService {
     }
     //Update Task
     public Task updateTask(int id, Task updatedTask){
+        validateTask(updatedTask);
         Task task = getTastById(id);
     
         task.setTaskName(updatedTask.getTaskName());
