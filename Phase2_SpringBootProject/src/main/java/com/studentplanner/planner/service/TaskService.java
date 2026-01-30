@@ -2,6 +2,7 @@ package com.studentplanner.planner.service;
 
 import org.springframework.stereotype.Service;
 
+import com.studentplanner.planner.exception.TaskNotFoundException;
 import com.studentplanner.planner.model.Task;
 import java.util.List;
 import java.util.ArrayList;
@@ -62,12 +63,12 @@ public class TaskService {
                 return task;
             }
         }
-        return null;
+        throw new TaskNotFoundException("Task with id "+id+" not found.");
     }
     //Update Task
     public Task updateTask(int id, Task updatedTask){
-        validateTask(updatedTask);
         Task task = getTastById(id);
+        validateTask(updatedTask);
     
         task.setTaskName(updatedTask.getTaskName());
         task.setSubject(updatedTask.getSubject());
