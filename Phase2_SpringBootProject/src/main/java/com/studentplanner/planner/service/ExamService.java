@@ -31,10 +31,10 @@ public class ExamService {
         if(exam.getExamType()==null || exam.getExamType().trim().isEmpty()){
             throw new InvalidExamException("Exam type is required.");
         }
-        if(exam.getExamDate()==null){
+        if(exam.getDueExamDate()==null){
             throw new InvalidExamException("Exam Date is required.");
         }
-        if(exam.getExamDate().isBefore(LocalDate.now())){
+        if(exam.getDueExamDate().isBefore(LocalDate.now())){
             throw new InvalidExamException("Exam Date cannot be in the past.");
         }
     }
@@ -42,7 +42,7 @@ public class ExamService {
     //Add Exam
     public Exam addExam(Exam exam){
         validateExam(exam);
-        Exam examWithId = new Exam(nextExamId,exam.getExamSubject(),exam.getExamType(),exam.getExamDate());
+        Exam examWithId = new Exam(nextExamId,exam.getExamSubject(),exam.getExamType(),exam.getDueExamDate());
         nextExamId++;
         exams.add(examWithId);
         return examWithId;
@@ -67,7 +67,7 @@ public class ExamService {
 
         exam.setExamSubject(updatedExam.getExamSubject());
         exam.setExamType(updatedExam.getExamType());
-        exam.setExamDate(updatedExam.getExamDate());
+        exam.setDueExamDate(updatedExam.getDueExamDate());
         return exam;
     }
     //Delete Exam

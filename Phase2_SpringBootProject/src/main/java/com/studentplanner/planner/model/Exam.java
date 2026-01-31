@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 public class Exam {
     //Fields
-    private int id;
+    private Integer id;
     private String examSubject;
     private String examType;
     private LocalDate dueExamDate;
@@ -14,7 +14,7 @@ public class Exam {
     }
 
     //Parameterised Constructor
-    public Exam(int id, String examSubject, String examType, LocalDate dueExamDate){
+    public Exam(Integer id, String examSubject, String examType, LocalDate dueExamDate){
         this.id=id;
         this.examSubject=examSubject;
         this.examType=examType;
@@ -22,7 +22,7 @@ public class Exam {
     }
 
     //Getters
-    public int getId(){
+    public Integer getId(){
         return id;
     }
     public String getExamSubject(){
@@ -31,7 +31,7 @@ public class Exam {
     public String getExamType(){
         return examType;
     }
-    public LocalDate getExamDate(){
+    public LocalDate getDueExamDate(){
         return dueExamDate;
     }
 
@@ -42,7 +42,7 @@ public class Exam {
     public void setExamType(String newType){
         this.examType=newType;
     }
-    public void setExamDate(LocalDate newExamDate){
+    public void setDueExamDate(LocalDate newExamDate){
         this.dueExamDate=newExamDate;
     }
 
