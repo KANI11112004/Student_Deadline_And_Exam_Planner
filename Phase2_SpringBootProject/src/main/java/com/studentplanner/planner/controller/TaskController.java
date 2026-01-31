@@ -41,7 +41,7 @@ public class TaskController {
 
     //Delete Task
     @DeleteMapping("/{id}")
-    public String deleteTask(@PathVariable int id){
-        return taskService.deleteTask(id);
+    public void deleteTask(@PathVariable int id){
+        taskService.deleteTask(id);
     }
 }

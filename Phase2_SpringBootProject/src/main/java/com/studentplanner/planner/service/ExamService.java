@@ -58,7 +58,7 @@ public class ExamService {
                 return exam;
             }
         }
-        throw new ExamNotFoundException("No such exam found.");
+        throw new ExamNotFoundException("Exam with id "+id+" not found.");
     }
     //Update Exam
     public Exam updateExam(int id, Exam updatedExam){

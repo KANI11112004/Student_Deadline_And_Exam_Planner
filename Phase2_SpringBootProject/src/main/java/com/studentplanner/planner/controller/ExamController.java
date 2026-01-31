@@ -42,8 +42,8 @@ public class ExamController {
 
     //Delete Exam
     @DeleteMapping("/{id}")
-    public String deleteExam(@PathVariable int id){
-        return examService.deleteExam(id);
+    public void deleteExam(@PathVariable int id){
+        examService.deleteExam(id);
     }
 
 }
