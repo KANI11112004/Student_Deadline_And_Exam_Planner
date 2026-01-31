@@ -2,6 +2,7 @@ package com.studentplanner.planner.service;
 
 import org.springframework.stereotype.Service;
 
+import com.studentplanner.planner.exception.InvalidTaskException;
 import com.studentplanner.planner.exception.TaskNotFoundException;
 import com.studentplanner.planner.model.Task;
 import java.util.List;
@@ -24,23 +25,23 @@ public class TaskService {
     //Helper Method
     private void validateTask(Task task){
         if(task==null){
-            throw new IllegalArgumentException("Task cannot be null.");
+            throw new InvalidTaskException("Task cannot be null.");
         }
 
         if(task.getTaskName()==null || task.getTaskName().trim().isEmpty()){
-            throw new IllegalArgumentException("Task name is required.");
+            throw new InvalidTaskException("Task name is required.");
         }
 
         if(task.getSubject()==null || task.getSubject().trim().isEmpty()){
-            throw new IllegalArgumentException("Subject is required.");
+            throw new InvalidTaskException("Subject is required.");
         }
 
         if(task.getDueDate()==null){
-            throw new IllegalArgumentException("Due date is required.");
+            throw new InvalidTaskException("Due date is required.");
         }
 
         if(task.getDueDate().isBefore(LocalDate.now())){
-            throw new IllegalArgumentException("Due date cannot be in the past.");
+            throw new InvalidTaskException("Due date cannot be in the past.");
         }
     }
 
@@ -85,12 +86,8 @@ public class TaskService {
         return true;
     }
     //Delete Task
-    public String deleteTask(int id){
+    public void deleteTask(int id){
         Task task = getTastById(id);
-        if(task==null){
-            return "Task not found.";
-        }
         tasks.remove(task);
-        return "Task deleted successfully.";
     }
 }

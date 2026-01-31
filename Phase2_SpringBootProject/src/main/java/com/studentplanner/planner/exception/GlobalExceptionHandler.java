@@ -13,4 +13,22 @@ public class GlobalExceptionHandler {
     handleTaskNotFound(TaskNotFoundException ex){
         return new ResponseEntity<>(ex.getMessage(),HttpStatus.NOT_FOUND);
     }
+
+    @ExceptionHandler(InvalidTaskException.class)
+    public ResponseEntity<String>
+    handleInvalidTask(InvalidTaskException ex){
+        return new ResponseEntity<>(ex.getMessage(),HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(ExamNotFoundException.class)
+    public ResponseEntity<String>
+    handleExamNotFound(ExamNotFoundException ex){
+        return new ResponseEntity<>(ex.getMessage(),HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(InvalidExamException.class)
+    public ResponseEntity<String>
+    handleInvalidExam(InvalidExamException ex){
+        return new ResponseEntity<>(ex.getMessage(),HttpStatus.BAD_REQUEST);
+    }
 }

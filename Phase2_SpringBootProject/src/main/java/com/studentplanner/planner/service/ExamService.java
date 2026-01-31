@@ -2,9 +2,12 @@ package com.studentplanner.planner.service;
 
 import org.springframework.stereotype.Service;
 
+import com.studentplanner.planner.exception.ExamNotFoundException;
+import com.studentplanner.planner.exception.InvalidExamException;
 import com.studentplanner.planner.model.Exam;
 import java.util.List;
 import java.util.ArrayList;
+import java.time.LocalDate;
 
 @Service
 public class ExamService {
@@ -17,8 +20,28 @@ public class ExamService {
         this.nextExamId=1;
     }
 
+    //Helper Method
+    private void validateExam(Exam exam){
+        if(exam==null){
+            throw new InvalidExamException("Exam cannot be null.");
+        }
+        if(exam.getExamSubject()==null || exam.getExamSubject().trim().isEmpty()){
+            throw new InvalidExamException("Exam suject is required.");
+        }
+        if(exam.getExamType()==null || exam.getExamType().trim().isEmpty()){
+            throw new InvalidExamException("Exam type is required.");
+        }
+        if(exam.getExamDate()==null){
+            throw new InvalidExamException("Exam Date is required.");
+        }
+        if(exam.getExamDate().isBefore(LocalDate.now())){
+            throw new InvalidExamException("Exam Date cannot be in the past.");
+        }
+    }
+
     //Add Exam
     public Exam addExam(Exam exam){
+        validateExam(exam);
         Exam examWithId = new Exam(nextExamId,exam.getExamSubject(),exam.getExamType(),exam.getExamDate());
         nextExamId++;
         exams.add(examWithId);
@@ -35,11 +58,12 @@ public class ExamService {
                 return exam;
             }
         }
-        return null;
+        throw new ExamNotFoundException("No such exam found.");
     }
     //Update Exam
     public Exam updateExam(int id, Exam updatedExam){
         Exam exam = getExamById(id);
+        validateExam(updatedExam);
 
         exam.setExamSubject(updatedExam.getExamSubject());
         exam.setExamType(updatedExam.getExamType());
@@ -47,12 +71,8 @@ public class ExamService {
         return exam;
     }
     //Delete Exam
-    public String deleteExam(int id){
+    public void deleteExam(int id){
         Exam exam = getExamById(id);
-        if(exam==null){
-            return "Exam not listed";
-        }
         exams.remove(exam);
-        return "Exam removed from the list.";
     }
 }
