@@ -44,4 +44,10 @@ public class TaskController {
     public void deleteTask(@PathVariable int id){
         taskService.deleteTask(id);
     }
+
+    //Mark as Completed
+    @PatchMapping("/{id}/complete")
+    public Task markAsCompleted(@PathVariable int id){
+        return taskService.markAsCompleted(id);
+    }
 }

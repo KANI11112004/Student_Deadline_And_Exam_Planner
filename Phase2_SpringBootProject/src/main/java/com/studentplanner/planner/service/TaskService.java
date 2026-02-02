@@ -77,13 +77,12 @@ public class TaskService {
         return task;
     }
     //Mark as Completed
-    public boolean markAsCompleted(int id){
+    public Task markAsCompleted(int id){
         Task task = getTastById(id);
-        if(task==null){
-            return false;
+        if(!task.isCompleted()){
+            task.setCompleted(true);
         }
-        task.setCompleted(true);
-        return true;
+        return task;
     }
     //Delete Task
     public void deleteTask(int id){
