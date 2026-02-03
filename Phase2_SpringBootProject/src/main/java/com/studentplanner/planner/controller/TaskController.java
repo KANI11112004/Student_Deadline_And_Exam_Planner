@@ -1,6 +1,7 @@
 package com.studentplanner.planner.controller;
 
 import com.studentplanner.planner.model.Task;
+import com.studentplanner.planner.model.TaskPriority;
 import com.studentplanner.planner.service.TaskService;
 import org.springframework.web.bind.annotation.*;
 
@@ -49,5 +50,11 @@ public class TaskController {
     @PatchMapping("/{id}/complete")
     public Task markAsCompleted(@PathVariable int id){
         return taskService.markAsCompleted(id);
+    }
+
+    //Change Priority
+    @PatchMapping("/{id}/priority")
+    public Task changePriority(@PathVariable int id, @RequestParam TaskPriority priority){
+        return taskService.changePriority(id, priority);
     }
 }

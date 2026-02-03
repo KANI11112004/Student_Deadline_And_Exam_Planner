@@ -5,6 +5,8 @@ import org.springframework.stereotype.Service;
 import com.studentplanner.planner.exception.InvalidTaskException;
 import com.studentplanner.planner.exception.TaskNotFoundException;
 import com.studentplanner.planner.model.Task;
+import com.studentplanner.planner.model.TaskPriority;
+
 import java.util.List;
 import java.util.ArrayList;
 import java.time.LocalDate;
@@ -43,12 +45,16 @@ public class TaskService {
         if(task.getDueDate().isBefore(LocalDate.now())){
             throw new InvalidTaskException("Due date cannot be in the past.");
         }
+
+        if(task.getPriority()==null){
+            task.setPriority(TaskPriority.MEDIUM);
+        }
     }
 
     //Add Tasks
     public Task addTask(Task task){
         validateTask(task);
-        Task taskWithId = new Task(nextTaskId,task.getTaskName(), task.getSubject(), task.getDueDate());
+        Task taskWithId = new Task(nextTaskId,task.getTaskName(), task.getSubject(), task.getDueDate(), task.getPriority());
         nextTaskId++;
         tasks.add(taskWithId);
         return taskWithId;
@@ -88,5 +94,12 @@ public class TaskService {
     public void deleteTask(int id){
         Task task = getTastById(id);
         tasks.remove(task);
+    }
+
+    //Change Priority
+    public Task changePriority(int id, TaskPriority priority){
+        Task task = getTastById(id);
+        task.setPriority(priority);
+        return task;
     }
 }

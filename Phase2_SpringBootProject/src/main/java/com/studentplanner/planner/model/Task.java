@@ -9,6 +9,7 @@ public class Task {
     private String subject;
     private LocalDate dueDate;
     private boolean isCompleted;
+    private TaskPriority priority;
 
     //Default Constructor
     public Task(){
@@ -16,11 +17,12 @@ public class Task {
     }
 
     //Parameterised Constructor
-    public Task(Integer id, String taskName, String subject, LocalDate dueDate){
+    public Task(Integer id, String taskName, String subject, LocalDate dueDate, TaskPriority priority){
         this.id=id;
         this.taskName=taskName;
         this.subject=subject;
         this.dueDate=dueDate;
+        this.priority=priority;
         this.isCompleted=false;
     }
 
@@ -37,6 +39,9 @@ public class Task {
     public LocalDate getDueDate(){
         return dueDate;
     }
+    public TaskPriority getPriority(){
+        return priority;
+    }
     public boolean isCompleted(){
         return isCompleted;
     }
@@ -50,6 +55,9 @@ public class Task {
     }
     public void setDate(LocalDate newDate){
         this.dueDate=newDate;
+    }
+    public void setPriority(TaskPriority newPriority){
+        this.priority=newPriority;
     }
     public void setCompleted(boolean Completed){
         this.isCompleted=Completed;
