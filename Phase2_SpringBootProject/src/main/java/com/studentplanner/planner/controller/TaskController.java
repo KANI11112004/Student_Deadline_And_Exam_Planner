@@ -57,4 +57,5 @@ public class TaskController {
     public Task changePriority(@PathVariable int id, @RequestParam TaskPriority priority){
         return taskService.changePriority(id, priority);
     }
+    
 }
