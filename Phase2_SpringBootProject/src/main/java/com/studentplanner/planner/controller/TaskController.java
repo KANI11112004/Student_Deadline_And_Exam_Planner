@@ -24,8 +24,8 @@ public class TaskController {
 
     //Get all tasks
     @GetMapping
-    public List<Task> getAllTasks(){
-        return taskService.getAllTasks();
+    public List<Task> getAllTasks(@RequestParam(required=false)String sort){
+        return taskService.getAllTasks(sort);
     }
 
     //Get Task by Id

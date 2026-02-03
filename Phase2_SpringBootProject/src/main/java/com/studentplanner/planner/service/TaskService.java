@@ -9,6 +9,7 @@ import com.studentplanner.planner.model.TaskPriority;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.time.LocalDate;
 
 @Service
@@ -60,7 +61,12 @@ public class TaskService {
         return taskWithId;
     }
     //Read All Tasks
-    public List<Task> getAllTasks(){
+    public List<Task> getAllTasks(String sort){
+        if("dueDate".equals(sort)){
+            List<Task> sortedTasks = new ArrayList<>(tasks);
+            sortedTasks.sort(Comparator.comparing(Task::getDueDate));
+            return sortedTasks;
+        }
         return tasks;
     }
     //Read Task By Id
