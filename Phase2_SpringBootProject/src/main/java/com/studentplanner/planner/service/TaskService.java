@@ -86,6 +86,7 @@ public class TaskService {
         task.setTaskName(updatedTask.getTaskName());
         task.setSubject(updatedTask.getSubject());
         task.setDate(updatedTask.getDueDate());
+        task.setPriority(updatedTask.getPriority());
         return task;
     }
     //Mark as Completed
@@ -107,5 +108,16 @@ public class TaskService {
         Task task = getTastById(id);
         task.setPriority(priority);
         return task;
+    }
+
+    //Filter based on priority
+    public List<Task> filterByPriority(TaskPriority priority){
+        List<Task> filteredByPriority = new ArrayList<>();
+        for(Task task: tasks){
+            if(task.getPriority()==priority){
+                filteredByPriority.add(task);
+            }
+        }
+    return filteredByPriority;
     }
 }

@@ -57,5 +57,11 @@ public class TaskController {
     public Task changePriority(@PathVariable int id, @RequestParam TaskPriority priority){
         return taskService.changePriority(id, priority);
     }
+
+    //Filter based on priority
+    @GetMapping("/priority")
+    public List<Task> filterByPriority(@RequestParam TaskPriority priority){
+        return taskService.filterByPriority(priority);
+    }
     
 }
