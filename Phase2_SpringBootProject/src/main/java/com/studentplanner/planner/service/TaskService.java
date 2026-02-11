@@ -131,4 +131,15 @@ public class TaskService {
         }
         return filterByCompleteness;
     }
+
+    //Get Overdue Tasks
+    public List<Task> getOverdueTasks(){
+        List<Task> overdueTasks = new ArrayList<>();
+        for(Task task:tasks){
+            if(task.isCompleted()==false && task.getDueDate().isBefore(LocalDate.now())){
+                overdueTasks.add(task);
+            }
+        }
+        return overdueTasks;
+    }
 }

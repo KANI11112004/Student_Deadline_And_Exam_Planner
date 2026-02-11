@@ -69,5 +69,11 @@ public class TaskController {
     public List<Task> filterByCompleteness(@RequestParam boolean complete){
         return taskService.filterByCompleteness(complete);
     }
+
+    //Get Overdue tasks
+    @GetMapping("/overdue")
+    public List<Task> getOverdueTasks(){
+        return taskService.getOverdueTasks();
+    }
     
 }
