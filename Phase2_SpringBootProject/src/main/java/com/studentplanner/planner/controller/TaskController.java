@@ -63,5 +63,11 @@ public class TaskController {
     public List<Task> filterByPriority(@RequestParam TaskPriority priority){
         return taskService.filterByPriority(priority);
     }
+
+    //Filter based on completeness
+    @GetMapping("/complete")
+    public List<Task> filterByCompleteness(@RequestParam boolean complete){
+        return taskService.filterByCompleteness(complete);
+    }
     
 }

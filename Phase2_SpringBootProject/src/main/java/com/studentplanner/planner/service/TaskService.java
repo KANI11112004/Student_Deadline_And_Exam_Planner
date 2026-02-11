@@ -120,4 +120,15 @@ public class TaskService {
         }
     return filteredByPriority;
     }
+
+    //Filter based on completeness
+    public List<Task> filterByCompleteness(boolean complete){
+        List<Task> filterByCompleteness = new ArrayList<>();
+        for(Task task: tasks){
+            if(task.isCompleted()==complete){
+                filterByCompleteness.add(task);
+            }
+        }
+        return filterByCompleteness;
+    }
 }
