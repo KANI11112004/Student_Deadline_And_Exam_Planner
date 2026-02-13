@@ -1,10 +1,15 @@
 package com.studentplanner.planner.model;
 
+import jakarta.persistence.*;
+
 import java.time.LocalDate;
 
+@Entity
 public class Task {
-    //Fields
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+    
     private String taskName;
     private String subject;
     private LocalDate dueDate;
