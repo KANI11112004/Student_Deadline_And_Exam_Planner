@@ -1,11 +1,13 @@
 package com.studentplanner.planner.service;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.studentplanner.planner.exception.InvalidTaskException;
 import com.studentplanner.planner.exception.TaskNotFoundException;
 import com.studentplanner.planner.model.Task;
 import com.studentplanner.planner.model.TaskPriority;
+import com.studentplanner.planner.repository.TaskRepository;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -14,6 +16,8 @@ import java.time.LocalDate;
 
 @Service
 public class TaskService {
+    @Autowired
+    private TaskRepository taskRepository;
     //Collections and Id
     private List<Task> tasks;
     private int nextTaskId;
@@ -55,28 +59,15 @@ public class TaskService {
     //Add Tasks
     public Task addTask(Task task){
         validateTask(task);
-        Task taskWithId = new Task(nextTaskId,task.getTaskName(), task.getSubject(), task.getDueDate(), task.getPriority());
-        nextTaskId++;
-        tasks.add(taskWithId);
-        return taskWithId;
+        return taskRepository.save(task);
     }
     //Read All Tasks
-    public List<Task> getAllTasks(String sort){
-        if("dueDate".equals(sort)){
-            List<Task> sortedTasks = new ArrayList<>(tasks);
-            sortedTasks.sort(Comparator.comparing(Task::getDueDate));
-            return sortedTasks;
-        }
-        return tasks;
+    public List<Task> getAllTasks(){
+        return taskRepository.findAll();
     }
     //Read Task By Id
-    public Task getTastById(int id){
-        for(Task task: tasks){
-            if(task.getId()==id){
-                return task;
-            }
-        }
-        throw new TaskNotFoundException("Task with id "+id+" not found.");
+    public Task getTastById(Integer id){
+        return taskRepository.findById(id).orElseThrow(()-> new TaskNotFoundException("Task with id "+id+" not found."));
     }
     //Update Task
     public Task updateTask(int id, Task updatedTask){

@@ -24,13 +24,13 @@ public class TaskController {
 
     //Get all tasks
     @GetMapping
-    public List<Task> getAllTasks(@RequestParam(required=false)String sort){
-        return taskService.getAllTasks(sort);
+    public List<Task> getAllTasks(){
+        return taskService.getAllTasks();
     }
 
     //Get Task by Id
     @GetMapping("/{id}")
-    public Task getTaskById(@PathVariable int id){
+    public Task getTaskById(@PathVariable Integer id){
         return taskService.getTastById(id);
     }
 
