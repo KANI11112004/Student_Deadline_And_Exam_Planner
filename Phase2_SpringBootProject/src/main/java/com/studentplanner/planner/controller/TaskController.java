@@ -24,14 +24,14 @@ public class TaskController {
 
     //Get all tasks
     @GetMapping
-    public List<Task> getAllTasks(){
-        return taskService.getAllTasks();
+    public List<Task> getTasks(@RequestParam(required = false)Boolean complete, @RequestParam(required = false)TaskPriority priority){
+        return taskService.getTasks(complete,priority);
     }
 
     //Get Task by Id
     @GetMapping("/{id}")
     public Task getTaskById(@PathVariable Integer id){
-        return taskService.getTastById(id);
+        return taskService.getTaskById(id);
     }
 
     //Update Task
@@ -56,18 +56,6 @@ public class TaskController {
     @PatchMapping("/{id}/priority")
     public Task changePriority(@PathVariable int id, @RequestParam TaskPriority priority){
         return taskService.changePriority(id, priority);
-    }
-
-    //Filter based on priority
-    @GetMapping("/priority")
-    public List<Task> filterByPriority(@RequestParam TaskPriority priority){
-        return taskService.filterByPriority(priority);
-    }
-
-    //Filter based on completeness
-    @GetMapping("/complete")
-    public List<Task> filterByCompleteness(@RequestParam boolean complete){
-        return taskService.filterByCompleteness(complete);
     }
 
     //Get Overdue tasks
