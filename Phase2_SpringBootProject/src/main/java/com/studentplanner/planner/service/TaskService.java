@@ -11,7 +11,6 @@ import com.studentplanner.planner.repository.TaskRepository;
 
 import java.util.List;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.time.LocalDate;
 
 @Service
@@ -78,7 +77,7 @@ public class TaskService {
         task.setSubject(updatedTask.getSubject());
         task.setDate(updatedTask.getDueDate());
         task.setPriority(updatedTask.getPriority());
-        return task;
+        return taskRepository.save(task);
     }
     //Mark as Completed
     public Task markAsCompleted(int id){
@@ -91,7 +90,7 @@ public class TaskService {
     //Delete Task
     public void deleteTask(int id){
         Task task = getTastById(id);
-        tasks.remove(task);
+        taskRepository.delete(task);
     }
 
     //Change Priority
