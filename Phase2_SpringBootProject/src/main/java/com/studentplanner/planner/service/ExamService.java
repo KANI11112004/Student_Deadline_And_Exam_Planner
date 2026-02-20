@@ -9,7 +9,6 @@ import com.studentplanner.planner.model.Exam;
 import com.studentplanner.planner.repository.ExamRepository;
 
 import java.util.List;
-import java.util.ArrayList;
 import java.time.LocalDate;
 
 @Service
