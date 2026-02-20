@@ -1,23 +1,24 @@
 package com.studentplanner.planner.service;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.studentplanner.planner.exception.ExamNotFoundException;
 import com.studentplanner.planner.exception.InvalidExamException;
 import com.studentplanner.planner.model.Exam;
+import com.studentplanner.planner.repository.ExamRepository;
+
 import java.util.List;
 import java.util.ArrayList;
 import java.time.LocalDate;
 
 @Service
 public class ExamService {
-    private List<Exam> exams;
-    private int nextExamId;
+    @Autowired
+    private ExamRepository examRepository;
 
     //Default Constructor
     public ExamService(){
-        exams = new ArrayList<>();
-        this.nextExamId=1;
     }
 
     //Helper Method
@@ -42,23 +43,15 @@ public class ExamService {
     //Add Exam
     public Exam addExam(Exam exam){
         validateExam(exam);
-        Exam examWithId = new Exam(nextExamId,exam.getExamSubject(),exam.getExamType(),exam.getDueExamDate());
-        nextExamId++;
-        exams.add(examWithId);
-        return examWithId;
+        return examRepository.save(exam);
     }
     //Read all exams
     public List<Exam> readAllExams(){
-        return exams;
+        return examRepository.findAll();
     }
     //Read exam by id
     public Exam getExamById(int id){
-        for(Exam exam: exams){
-            if(exam.getId()==id){
-                return exam;
-            }
-        }
-        throw new ExamNotFoundException("Exam with id "+id+" not found.");
+        return examRepository.findById(id).orElseThrow(()-> new ExamNotFoundException("Exam with id "+id+" not found."));
     }
     //Update Exam
     public Exam updateExam(int id, Exam updatedExam){
@@ -68,11 +61,11 @@ public class ExamService {
         exam.setExamSubject(updatedExam.getExamSubject());
         exam.setExamType(updatedExam.getExamType());
         exam.setDueExamDate(updatedExam.getDueExamDate());
-        return exam;
+        return examRepository.save(exam);
     }
     //Delete Exam
     public void deleteExam(int id){
         Exam exam = getExamById(id);
-        exams.remove(exam);
+        examRepository.delete(exam);
     }
 }

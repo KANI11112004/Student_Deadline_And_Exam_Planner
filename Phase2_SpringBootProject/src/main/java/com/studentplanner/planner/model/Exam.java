@@ -1,9 +1,12 @@
 package com.studentplanner.planner.model;
+import jakarta.persistence.*;
 
 import java.time.LocalDate;
 
+@Entity
 public class Exam {
-    //Fields
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
     private String examSubject;
     private String examType;
