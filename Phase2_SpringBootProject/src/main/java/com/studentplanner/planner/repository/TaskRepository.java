@@ -9,8 +9,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 public interface TaskRepository extends JpaRepository<Task,Integer>{
-    List<Task> findByCompleted(boolean complete);
+    List<Task> findByIsCompleted(boolean complete);
     List<Task> findByPriority(TaskPriority priority);
-    List<Task> findByCompleteAndPriority(boolean complete, TaskPriority priority);
-    List<Task> findByCompletedFalseAndDueDateBefore(LocalDate dueDate);
+    List<Task> findByIsCompletedAndPriority(boolean complete, TaskPriority priority);
+    List<Task> findByIsCompletedFalseAndDueDateBefore(LocalDate dueDate);
 }

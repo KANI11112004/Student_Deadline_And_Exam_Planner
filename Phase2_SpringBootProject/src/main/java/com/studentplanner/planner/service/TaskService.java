@@ -58,10 +58,10 @@ public class TaskService {
     // Read All Tasks
     public List<Task> getTasks(Boolean complete, TaskPriority priority) {
         if (complete != null && priority != null) {
-            return taskRepository.findByCompleteAndPriority(complete, priority);
+            return taskRepository.findByIsCompletedAndPriority(complete, priority);
         }
         if (complete != null) {
-            return taskRepository.findByCompleted(complete);
+            return taskRepository.findByIsCompleted(complete);
         }
         if (priority != null) {
             return taskRepository.findByPriority(priority);
@@ -113,6 +113,6 @@ public class TaskService {
 
     // Get Overdue Tasks
     public List<Task> getOverdueTasks() {
-        return taskRepository.findByCompletedFalseAndDueDateBefore(LocalDate.now());
+        return taskRepository.findByIsCompletedFalseAndDueDateBefore(LocalDate.now());
     }
 }
