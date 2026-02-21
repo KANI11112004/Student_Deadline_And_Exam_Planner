@@ -22,6 +22,16 @@ public class TaskService {
     // Default Constructor
     public TaskService() {}
 
+    private Task convertToEntity(TaskRequestDTO request){
+        Task task = new Task();
+            task.setTaskName(request.getTaskName());
+            task.setSubject(request.getSubject());
+            task.setDate(request.getDueDate());
+            task.setPriority(TaskPriority.valueOf(request.getPriority()));
+            task.setCompleted(false);
+            return task;
+    }
+
     private TaskResponseDTO convertToDTO(Task task){
         return new TaskResponseDTO(
             task.getId(),
@@ -32,15 +42,6 @@ public class TaskService {
         );
     }
 
-    private Task convertToEntity(TaskRequestDTO request){
-        Task task = new Task();
-            task.setTaskName(request.getTaskName());
-            task.setSubject(request.getSubject());
-            task.setDate(request.getDueDate());
-            task.setPriority(TaskPriority.valueOf(request.getPriority()));
-            task.setCompleted(false);
-            return task;
-    }
 
     // Helper Method
     private void validateTask(Task task) {
@@ -70,69 +71,83 @@ public class TaskService {
     }
 
     // Add Tasks
-    public Task addTask(Task task) {
+    public TaskResponseDTO addTask(TaskRequestDTO request) {
+        Task task = convertToEntity(request);
         validateTask(task);
-        return taskRepository.save(task);
+        Task savedTask = taskRepository.save(task);
+        return convertToDTO(savedTask);
     }
 
     // Read All Tasks
-    public List<Task> getTasks(Boolean complete, TaskPriority priority) {
+    public List<TaskResponseDTO> getTasks(Boolean complete, String priority) {
+        List<Task> tasks;
+        
+        //Applying filtering
         if (complete != null && priority != null) {
-            return taskRepository.findByIsCompletedAndPriority(complete, priority);
+            tasks = taskRepository.findByIsCompletedAndPriority(complete, TaskPriority.valueOf(priority));
         }
-        if (complete != null) {
-            return taskRepository.findByIsCompleted(complete);
+        else if (complete != null) {
+            tasks = taskRepository.findByIsCompleted(complete);
         }
-        if (priority != null) {
-            return taskRepository.findByPriority(priority);
+        else if (priority != null) {
+            tasks =  taskRepository.findByPriority(TaskPriority.valueOf(priority));
+        }else{
+            tasks =  taskRepository.findAll();
         }
 
-        return taskRepository.findAll();
+        return tasks.stream().map(this::convertToDTO).toList();
     }
 
     // Read Task By Id
-    public Task getTaskById(Integer id) {
-        return taskRepository.findById(id)
+    public TaskResponseDTO getTaskById(Integer id) {
+        Task task = taskRepository.findById(id)
                 .orElseThrow(() -> new TaskNotFoundException("Task with id " + id + " not found."));
+        return convertToDTO(task);        
     }
 
     // Update Task
-    public Task updateTask(int id, Task updatedTask) {
-        Task task = getTaskById(id);
-        validateTask(updatedTask);
-
+    public TaskResponseDTO updateTask(int id, TaskRequestDTO updatedTask) {
+        Task task = taskRepository.findById(id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));
+        
         task.setTaskName(updatedTask.getTaskName());
         task.setSubject(updatedTask.getSubject());
         task.setDate(updatedTask.getDueDate());
-        task.setPriority(updatedTask.getPriority());
-        return taskRepository.save(task);
+        task.setPriority(TaskPriority.valueOf(updatedTask.getPriority()));
+
+        validateTask(task);
+
+        Task updatedEntity = taskRepository.save(task);
+        return convertToDTO(updatedEntity);
     }
 
     // Delete Task
     public void deleteTask(int id) {
-        Task task = getTaskById(id);
+        Task task = taskRepository.findById(id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));
         taskRepository.delete(task);
     }
 
     // Mark as Completed
-    public Task markAsCompleted(int id) {
-        Task task = getTaskById(id);
+    public TaskResponseDTO markAsCompleted(int id) {
+        Task task = taskRepository.findById(id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));
         if (!task.isCompleted()) {
             task.setCompleted(true);
-            return taskRepository.save(task);
+            Task markedTask = taskRepository.save(task);
+            return convertToDTO(markedTask);
         }
-        return task;
+        return convertToDTO(task);
     }
 
     // Change Priority
-    public Task changePriority(int id, TaskPriority priority) {
-        Task task = getTaskById(id);
+    public TaskResponseDTO changePriority(int id, TaskPriority priority) {
+        Task task = taskRepository.findById(id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));;
         task.setPriority(priority);
-        return taskRepository.save(task);
+        Task prioritySetTask = taskRepository.save(task);
+        return convertToDTO(prioritySetTask);
     }
 
     // Get Overdue Tasks
-    public List<Task> getOverdueTasks() {
-        return taskRepository.findByIsCompletedFalseAndDueDateBefore(LocalDate.now());
+    public List<TaskResponseDTO> getOverdueTasks() {
+        List<Task> tasks = taskRepository.findByIsCompletedFalseAndDueDateBefore(LocalDate.now());
+        return tasks.stream().map(this::convertToDTO).toList();
     }
 }
