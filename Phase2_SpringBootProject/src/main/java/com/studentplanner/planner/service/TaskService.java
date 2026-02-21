@@ -3,6 +3,8 @@ package com.studentplanner.planner.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.studentplanner.planner.dto.TaskRequestDTO;
+import com.studentplanner.planner.dto.TaskResponseDTO;
 import com.studentplanner.planner.exception.InvalidTaskException;
 import com.studentplanner.planner.exception.TaskNotFoundException;
 import com.studentplanner.planner.model.Task;
@@ -18,8 +20,26 @@ public class TaskService {
     private TaskRepository taskRepository;
 
     // Default Constructor
-    public TaskService() {
+    public TaskService() {}
 
+    private TaskResponseDTO convertToDTO(Task task){
+        return new TaskResponseDTO(
+            task.getId(),
+            task.getTaskName(),
+            task.getSubject(),
+            task.isCompleted(),
+            task.getDueDate(),task.getPriority().name()
+        );
+    }
+
+    private Task convertToEntity(TaskRequestDTO request){
+        Task task = new Task();
+            task.setTaskName(request.getTaskName());
+            task.setSubject(request.getSubject());
+            task.setDate(request.getDueDate());
+            task.setPriority(TaskPriority.valueOf(request.getPriority()));
+            task.setCompleted(false);
+            return task;
     }
 
     // Helper Method
