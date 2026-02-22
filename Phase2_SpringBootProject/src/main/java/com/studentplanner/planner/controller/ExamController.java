@@ -1,6 +1,7 @@
 package com.studentplanner.planner.controller;
 
-import com.studentplanner.planner.model.Exam;
+import com.studentplanner.planner.dto.ExamRequestDTO;
+import com.studentplanner.planner.dto.ExamResponseDTO;
 import com.studentplanner.planner.service.ExamService;
 import java.util.List;
 
@@ -18,26 +19,26 @@ public class ExamController {
     }
     //AddExam
     @PostMapping
-    public Exam addExam(@RequestBody Exam exam){
+    public ExamResponseDTO addExam(@RequestBody ExamRequestDTO exam){
         return examService.addExam(exam);
     }
 
     //Read All Exams
     @GetMapping
-    public List<Exam> readAllExams(){
+    public List<ExamResponseDTO> readAllExams(){
         return examService.readAllExams();
     }
 
     //Read Exam By Id
     @GetMapping("/{id}")
-    public Exam readExamById(@PathVariable int id){
+    public ExamResponseDTO readExamById(@PathVariable int id){
         return examService.getExamById(id);
     }
 
     //Update Exam
     @PutMapping("/{id}")
-    public Exam updateExam(@PathVariable int id, @RequestBody Exam updatedExam){
-        return examService.updateExam(id, updatedExam);
+    public ExamResponseDTO updateExam(@PathVariable int id, @RequestBody ExamRequestDTO request){
+        return examService.updateExam(id, request);
     }
 
     //Delete Exam
