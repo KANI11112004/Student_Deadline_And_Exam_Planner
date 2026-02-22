@@ -30,7 +30,7 @@ public class ExamRequestDTO {
     public String getExamType(){
         return examType;
     }
-    public LocalDate dueExamDate(){
+    public LocalDate getDueExamDate(){
         return dueExamDate;
     }
 

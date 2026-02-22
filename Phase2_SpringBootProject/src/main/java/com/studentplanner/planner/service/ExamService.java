@@ -3,6 +3,8 @@ package com.studentplanner.planner.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.studentplanner.planner.dto.ExamRequestDTO;
+import com.studentplanner.planner.dto.ExamResponseDTO;
 import com.studentplanner.planner.exception.ExamNotFoundException;
 import com.studentplanner.planner.exception.InvalidExamException;
 import com.studentplanner.planner.model.Exam;
@@ -18,6 +20,26 @@ public class ExamService {
 
     //Default Constructor
     public ExamService(){
+    }
+
+    //Exam entity to ExamResponseDTO Conversion
+    private ExamResponseDTO convertToExamResponseDTO(Exam exam){
+        return new ExamResponseDTO(
+            exam.getId(),
+            exam.getExamSubject(),
+            exam.getExamType(),
+            exam.getDueExamDate()
+        );
+    }
+
+    //ExamRequestDTO to entity conversion
+    private Exam convertToExamEntity(ExamRequestDTO request){
+        return new Exam(
+            request.getId(),
+            request.getExamSubject(),
+            request.getExamType(),
+            request.getDueExamDate()
+        );
     }
 
     //Helper Method
@@ -40,31 +62,36 @@ public class ExamService {
     }
 
     //Add Exam
-    public Exam addExam(Exam exam){
-        validateExam(exam);
-        return examRepository.save(exam);
+    public ExamResponseDTO addExam(ExamRequestDTO exam){
+        Exam examEntity = convertToExamEntity(exam);
+        validateExam(examEntity);
+        Exam savedExam = examRepository.save(examEntity);
+        return convertToExamResponseDTO(savedExam);
     }
     //Read all exams
-    public List<Exam> readAllExams(){
-        return examRepository.findAll();
+    public List<ExamResponseDTO> readAllExams(){
+        List<Exam> exams = examRepository.findAll();
+        return exams.stream().map(this::convertToExamResponseDTO).toList();
     }
     //Read exam by id
-    public Exam getExamById(int id){
-        return examRepository.findById(id).orElseThrow(()-> new ExamNotFoundException("Exam with id "+id+" not found."));
+    public ExamResponseDTO getExamById(int id){
+        Exam exam = examRepository.findById(id).orElseThrow(()-> new ExamNotFoundException("Exam with id "+id+" not found."));
+        return convertToExamResponseDTO(exam);
     }
     //Update Exam
-    public Exam updateExam(int id, Exam updatedExam){
-        Exam exam = getExamById(id);
-        validateExam(updatedExam);
-
-        exam.setExamSubject(updatedExam.getExamSubject());
-        exam.setExamType(updatedExam.getExamType());
-        exam.setDueExamDate(updatedExam.getDueExamDate());
-        return examRepository.save(exam);
+    public ExamResponseDTO updateExam(int id, ExamRequestDTO request){
+        Exam exam = examRepository.findById(id).orElseThrow(()-> new ExamNotFoundException("Exam with id "+id+ "not found."));
+        
+        exam.setExamSubject(request.getExamSubject());
+        exam.setExamType(request.getExamType());
+        exam.setDueExamDate(request.getDueExamDate());
+        validateExam(exam);
+        Exam updatedExam = examRepository.save(exam);
+        return convertToExamResponseDTO(updatedExam);
     }
     //Delete Exam
     public void deleteExam(int id){
-        Exam exam = getExamById(id);
+        Exam exam = examRepository.findById(id).orElseThrow(()-> new ExamNotFoundException("Exam with id "+id+ "not found."));
         examRepository.delete(exam);
     }
 }
