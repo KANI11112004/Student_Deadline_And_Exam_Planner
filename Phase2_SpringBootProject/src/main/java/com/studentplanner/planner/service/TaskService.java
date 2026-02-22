@@ -79,18 +79,18 @@ public class TaskService {
     }
 
     // Read All Tasks
-    public List<TaskResponseDTO> getTasks(Boolean complete, String priority) {
+    public List<TaskResponseDTO> getTasks(Boolean complete, TaskPriority priority) {
         List<Task> tasks;
         
         //Applying filtering
         if (complete != null && priority != null) {
-            tasks = taskRepository.findByIsCompletedAndPriority(complete, TaskPriority.valueOf(priority));
+            tasks = taskRepository.findByIsCompletedAndPriority(complete, priority);
         }
         else if (complete != null) {
             tasks = taskRepository.findByIsCompleted(complete);
         }
         else if (priority != null) {
-            tasks =  taskRepository.findByPriority(TaskPriority.valueOf(priority));
+            tasks =  taskRepository.findByPriority(priority);
         }else{
             tasks =  taskRepository.findAll();
         }

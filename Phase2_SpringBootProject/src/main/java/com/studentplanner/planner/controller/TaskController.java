@@ -1,6 +1,7 @@
 package com.studentplanner.planner.controller;
 
-import com.studentplanner.planner.model.Task;
+import com.studentplanner.planner.dto.TaskRequestDTO;
+import com.studentplanner.planner.dto.TaskResponseDTO;
 import com.studentplanner.planner.model.TaskPriority;
 import com.studentplanner.planner.service.TaskService;
 import org.springframework.web.bind.annotation.*;
@@ -18,25 +19,25 @@ public class TaskController {
 
     //AddTask
     @PostMapping
-    public Task addTask(@RequestBody Task task){
-        return taskService.addTask(task);
+    public TaskResponseDTO addTask(@RequestBody TaskRequestDTO request){
+        return taskService.addTask(request);
     }
 
     //Get all tasks
     @GetMapping
-    public List<Task> getTasks(@RequestParam(required = false)Boolean complete, @RequestParam(required = false)TaskPriority priority){
+    public List<TaskResponseDTO> getTasks(@RequestParam(required = false)Boolean complete, @RequestParam(required = false)TaskPriority priority){
         return taskService.getTasks(complete,priority);
     }
 
     //Get Task by Id
     @GetMapping("/{id}")
-    public Task getTaskById(@PathVariable Integer id){
+    public TaskResponseDTO getTaskById(@PathVariable Integer id){
         return taskService.getTaskById(id);
     }
 
     //Update Task
     @PutMapping("/{id}")
-    public Task updateTask(@PathVariable int id, @RequestBody Task updatedTask){
+    public TaskResponseDTO updateTask(@PathVariable int id, @RequestBody TaskRequestDTO updatedTask){
         return taskService.updateTask(id,updatedTask);
     }
 
@@ -48,19 +49,19 @@ public class TaskController {
 
     //Mark as Completed
     @PatchMapping("/{id}/complete")
-    public Task markAsCompleted(@PathVariable int id){
+    public TaskResponseDTO markAsCompleted(@PathVariable int id){
         return taskService.markAsCompleted(id);
     }
 
     //Change Priority
     @PatchMapping("/{id}/priority")
-    public Task changePriority(@PathVariable int id, @RequestParam TaskPriority priority){
+    public TaskResponseDTO changePriority(@PathVariable int id, @RequestParam TaskPriority priority){
         return taskService.changePriority(id, priority);
     }
 
     //Get Overdue tasks
     @GetMapping("/overdue")
-    public List<Task> getOverdueTasks(){
+    public List<TaskResponseDTO> getOverdueTasks(){
         return taskService.getOverdueTasks();
     }
     
