@@ -1,7 +1,10 @@
 package com.studentplanner.planner.model;
 import jakarta.persistence.*;
 
+
 import java.time.LocalDate;
+import java.util.List;
+import java.util.ArrayList;
 
 @Entity
 public class Exam {
@@ -11,6 +14,10 @@ public class Exam {
     private String examSubject;
     private String examType;
     private LocalDate dueExamDate;
+
+    @OneToMany(mappedBy = "exam", cascade = CascadeType.ALL)
+    private List<Task> tasks = new ArrayList<>();
+
 
     //Default Constructor
     public Exam(){

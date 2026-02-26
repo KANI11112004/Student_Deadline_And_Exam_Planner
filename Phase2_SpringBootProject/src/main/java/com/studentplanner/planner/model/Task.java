@@ -9,72 +9,85 @@ public class Task {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    
+
     private String taskName;
     private String subject;
     private LocalDate dueDate;
     private boolean isCompleted;
     private TaskPriority priority;
 
-    //Default Constructor
-    public Task(){
-        this.isCompleted=false;
+    @ManyToOne
+    @JoinColumn(name = "exam_id", nullable = true)
+    private Exam exam;
+
+    // Default Constructor
+    public Task() {
+        this.isCompleted = false;
     }
 
-    //Parameterised Constructor
-    public Task(Integer id, String taskName, String subject, LocalDate dueDate, TaskPriority priority){
-        this.id=id;
-        this.taskName=taskName;
-        this.subject=subject;
-        this.dueDate=dueDate;
-        this.priority=priority;
-        this.isCompleted=false;
+    // Parameterised Constructor
+    public Task(Integer id, String taskName, String subject, LocalDate dueDate, TaskPriority priority) {
+        this.id = id;
+        this.taskName = taskName;
+        this.subject = subject;
+        this.dueDate = dueDate;
+        this.priority = priority;
+        this.isCompleted = false;
     }
 
-    //Getters
-    public Integer getId(){
+    // Getters
+    public Integer getId() {
         return id;
     }
-    public String getTaskName(){
+
+    public String getTaskName() {
         return taskName;
     }
-    public String getSubject(){
+
+    public String getSubject() {
         return subject;
     }
-    public LocalDate getDueDate(){
+
+    public LocalDate getDueDate() {
         return dueDate;
     }
-    public TaskPriority getPriority(){
+
+    public TaskPriority getPriority() {
         return priority;
     }
-    public boolean isCompleted(){
+
+    public boolean isCompleted() {
         return isCompleted;
     }
 
-    //Setters
-    public void setTaskName(String newTaskName){
-        this.taskName=newTaskName;
+    // Setters
+    public void setTaskName(String newTaskName) {
+        this.taskName = newTaskName;
     }
-    public void setSubject(String newSubject){
-        this.subject=newSubject;
+
+    public void setSubject(String newSubject) {
+        this.subject = newSubject;
     }
-    public void setDate(LocalDate newDate){
-        this.dueDate=newDate;
+
+    public void setDate(LocalDate newDate) {
+        this.dueDate = newDate;
     }
-    public void setPriority(TaskPriority newPriority){
-        this.priority=newPriority;
+
+    public void setPriority(TaskPriority newPriority) {
+        this.priority = newPriority;
     }
-    public void setCompleted(boolean Completed){
-        this.isCompleted=Completed;
+
+    public void setCompleted(boolean Completed) {
+        this.isCompleted = Completed;
     }
 
     @Override
-    public String toString(){
-        return "Id: "+id+ 
-               ", TaskName: "+taskName+
-               ", Subject: "+subject+
-               ", DueDate: "+dueDate+
-               ", Status: "+ (isCompleted? "Completed":"Pending");
+    public String toString() {
+        return "Id: " + id +
+                ", TaskName: " + taskName +
+                ", Subject: " + subject +
+                ", DueDate: " + dueDate +
+                ", Status: " + (isCompleted ? "Completed" : "Pending");
     }
-    
+
 }
