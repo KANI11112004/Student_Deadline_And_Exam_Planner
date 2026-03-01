@@ -11,18 +11,20 @@ public class TaskRequestDTO {
     private LocalDate dueDate;
     private boolean completed;
     private String priority;
+    private Integer examId;
 
     //Default Constructor
     public TaskRequestDTO(){}
 
     //Parameterised Constructor
-    public TaskRequestDTO(Integer id, String taskName, String subject, boolean completed, LocalDate dueDate, String priority){
+    public TaskRequestDTO(Integer id, String taskName, String subject, boolean completed, LocalDate dueDate, String priority,Integer examId){
         this.id = id;
         this.taskName = taskName;
         this.subject = subject;
         this.completed = completed;
         this.dueDate = dueDate;
         this.priority = priority;
+        this.examId=examId;
     }
 
     //Getters
@@ -44,7 +46,11 @@ public class TaskRequestDTO {
     public String getPriority(){
         return priority;
     }
-           //Setters
+    public Integer getExamId(){
+        return examId;
+    }
+
+    //Setters
     public void setTaskName(String newTaskName){
         this.taskName = newTaskName;
     }
@@ -59,5 +65,8 @@ public class TaskRequestDTO {
     }
     public void setPriority(String newPriority){
         this.priority=newPriority;
+    }
+    public void setExamId(Integer examId){
+        this.examId=examId;
     }
 }

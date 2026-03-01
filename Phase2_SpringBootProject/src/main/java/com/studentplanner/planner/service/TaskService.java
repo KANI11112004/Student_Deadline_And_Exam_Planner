@@ -1,14 +1,18 @@
 package com.studentplanner.planner.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.studentplanner.planner.dto.TaskRequestDTO;
 import com.studentplanner.planner.dto.TaskResponseDTO;
+import com.studentplanner.planner.exception.ExamNotFoundException;
 import com.studentplanner.planner.exception.InvalidTaskException;
 import com.studentplanner.planner.exception.TaskNotFoundException;
+
+import com.studentplanner.planner.model.Exam;
 import com.studentplanner.planner.model.Task;
 import com.studentplanner.planner.model.TaskPriority;
+
+import com.studentplanner.planner.repository.ExamRepository;
 import com.studentplanner.planner.repository.TaskRepository;
 
 import java.util.List;
@@ -16,11 +20,14 @@ import java.time.LocalDate;
 
 @Service
 public class TaskService {
-    @Autowired
-    private TaskRepository taskRepository;
 
-    // Default Constructor
-    public TaskService() {}
+    private TaskRepository taskRepository;
+    private ExamRepository examRepository;
+
+    public TaskService(TaskRepository taskRepository, ExamRepository examRepository){
+        this.taskRepository=taskRepository;
+        this.examRepository=examRepository;
+    }
 
     private Task convertToEntity(TaskRequestDTO request){
         Task task = new Task();
@@ -74,6 +81,11 @@ public class TaskService {
     public TaskResponseDTO addTask(TaskRequestDTO request) {
         Task task = convertToEntity(request);
         validateTask(task);
+
+        if(request.getExamId()!=null){
+            Exam exam = examRepository.findById(request.getExamId()).orElseThrow(()-> new ExamNotFoundException("Exam not found."));
+        }
+        
         Task savedTask = taskRepository.save(task);
         return convertToDTO(savedTask);
     }
@@ -139,7 +151,7 @@ public class TaskService {
 
     // Change Priority
     public TaskResponseDTO changePriority(int id, TaskPriority priority) {
-        Task task = taskRepository.findById(id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));;
+        Task task = taskRepository.findById(id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));
         task.setPriority(priority);
         Task prioritySetTask = taskRepository.save(task);
         return convertToDTO(prioritySetTask);
