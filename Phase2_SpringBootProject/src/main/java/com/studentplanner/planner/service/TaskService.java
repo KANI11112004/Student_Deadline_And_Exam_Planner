@@ -46,7 +46,8 @@ public class TaskService {
             task.getTaskName(),
             task.getSubject(),
             task.isCompleted(),
-            task.getDueDate(),task.getPriority().name()
+            task.getDueDate(),
+            task.getPriority().name()
         );
     }
 
