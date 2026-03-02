@@ -41,14 +41,18 @@ public class TaskService {
     }
 
     private TaskResponseDTO convertToDTO(Task task){
-        return new TaskResponseDTO(
-            task.getId(),
-            task.getTaskName(),
-            task.getSubject(),
-            task.isCompleted(),
-            task.getDueDate(),
-            task.getPriority().name()
-        );
+        TaskResponseDTO dto = new TaskResponseDTO();
+        dto.setId(task.getId());
+        dto.setTaskName(task.getTaskName());
+        dto.setSubject(task.getSubject());
+        dto.setDueDate(task.getDueDate());
+        dto.setCompleted(task.isCompleted());
+        dto.setPriority(task.getPriority().name());
+
+        if(task.getExam()!=null){
+            dto.setExamId(task.getExam().getId());
+        }
+        return dto;
     }
 
 
@@ -79,17 +83,16 @@ public class TaskService {
         }
     }
 
-    // Add Tasks
-    public TaskResponseDTO addTask(TaskRequestDTO request) {
+    //Add Task
+    public TaskResponseDTO addTask(TaskRequestDTO request){
         Task task = convertToEntity(request);
         validateTask(task);
-
+        
         if(request.getExamId()!=null){
-            Exam exam = examRepository.findById(request.getExamId()).orElseThrow(()-> new ExamNotFoundException("Exam not found."));
-
+            Exam exam = examRepository.findById(request.getExamId()).orElseThrow(()->new ExamNotFoundException("Exam Not Found."));
             task.setExam(exam);
         }
-        
+
         Task savedTask = taskRepository.save(task);
         return convertToDTO(savedTask);
     }
