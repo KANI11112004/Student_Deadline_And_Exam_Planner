@@ -24,6 +24,7 @@ public class TaskService {
     private TaskRepository taskRepository;
     private ExamRepository examRepository;
 
+    //Constructor Injection
     public TaskService(TaskRepository taskRepository, ExamRepository examRepository){
         this.taskRepository=taskRepository;
         this.examRepository=examRepository;
@@ -84,6 +85,8 @@ public class TaskService {
 
         if(request.getExamId()!=null){
             Exam exam = examRepository.findById(request.getExamId()).orElseThrow(()-> new ExamNotFoundException("Exam not found."));
+
+            task.setExam(exam);
         }
         
         Task savedTask = taskRepository.save(task);

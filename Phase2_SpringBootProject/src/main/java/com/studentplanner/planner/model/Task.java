@@ -60,6 +60,10 @@ public class Task {
         return isCompleted;
     }
 
+    public Exam getExam(){
+        return exam;
+    }
+
     // Setters
     public void setTaskName(String newTaskName) {
         this.taskName = newTaskName;
@@ -79,6 +83,9 @@ public class Task {
 
     public void setCompleted(boolean Completed) {
         this.isCompleted = Completed;
+    }
+    public void setExam(Exam exam){
+        this.exam=exam;
     }
 
     @Override
