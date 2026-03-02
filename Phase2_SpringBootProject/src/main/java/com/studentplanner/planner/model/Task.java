@@ -65,6 +65,9 @@ public class Task {
     }
 
     // Setters
+    public void setId(Integer id){
+        this.id=id;
+    }
     public void setTaskName(String newTaskName) {
         this.taskName = newTaskName;
     }
