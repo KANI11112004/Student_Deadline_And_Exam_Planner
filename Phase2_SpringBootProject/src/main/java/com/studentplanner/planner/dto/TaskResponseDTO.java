@@ -48,4 +48,27 @@ public class TaskResponseDTO {
     public Integer getExamId(){
         return examId;
     }
+
+    //Setters
+    public void setId(Integer id){
+        this.id=id;
+    }
+    public void setTaskName(String newTaskName){
+        this.taskName = newTaskName;
+    }
+    public void setSubject(String newSubject){
+        this.subject=newSubject;
+    }
+    public void setDueDate(LocalDate newDueDate){
+        this.dueDate=newDueDate;
+    }
+    public void setCompleted(boolean completed){
+        this.completed=completed;
+    }
+    public void setPriority(String newPriority){
+        this.priority=newPriority;
+    }
+    public void setExamId(Integer examId){
+        this.examId=examId;
+    }
 }
