@@ -134,6 +134,12 @@ public class TaskService {
         task.setPriority(TaskPriority.valueOf(updatedTask.getPriority()));
 
         validateTask(task);
+        if(updatedTask.getExamId()!=null){
+            Exam exam = examRepository.findById(updatedTask.getExamId()).orElseThrow(()->new ExamNotFoundException("Exam not found."));
+            task.setExam(exam);
+        }else{
+            task.setExam(null);
+        }
 
         Task updatedEntity = taskRepository.save(task);
         return convertToDTO(updatedEntity);
