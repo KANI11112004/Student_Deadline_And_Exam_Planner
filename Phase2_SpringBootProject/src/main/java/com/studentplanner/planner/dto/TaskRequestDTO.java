@@ -1,15 +1,21 @@
 package com.studentplanner.planner.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 
 public class TaskRequestDTO {
 
     //Fields
     private Integer id;
+    @NotBlank(message = "Task name cannot be empty.")
     private String taskName;
+    @NotBlank(message = "Subject cannot be empty.")
     private String subject;
+    @NotNull(message = "Due date is required.")
     private LocalDate dueDate;
     private boolean completed;
+    @NotBlank(message = "Priority cannot be empty.")
     private String priority;
     private Integer examId;
 

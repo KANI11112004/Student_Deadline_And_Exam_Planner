@@ -4,6 +4,9 @@ import com.studentplanner.planner.dto.TaskRequestDTO;
 import com.studentplanner.planner.dto.TaskResponseDTO;
 import com.studentplanner.planner.model.TaskPriority;
 import com.studentplanner.planner.service.TaskService;
+
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,7 +22,7 @@ public class TaskController {
 
     //AddTask
     @PostMapping
-    public TaskResponseDTO addTask(@RequestBody TaskRequestDTO request){
+    public TaskResponseDTO addTask(@RequestBody @Valid TaskRequestDTO request){
         return taskService.addTask(request);
     }
 
@@ -37,7 +40,7 @@ public class TaskController {
 
     //Update Task
     @PutMapping("/{id}")
-    public TaskResponseDTO updateTask(@PathVariable int id, @RequestBody TaskRequestDTO updatedTask){
+    public TaskResponseDTO updateTask(@PathVariable int id, @RequestBody @Valid TaskRequestDTO updatedTask){
         return taskService.updateTask(id,updatedTask);
     }
 
@@ -64,5 +67,4 @@ public class TaskController {
     public List<TaskResponseDTO> getOverdueTasks(){
         return taskService.getOverdueTasks();
     }
-    
 }

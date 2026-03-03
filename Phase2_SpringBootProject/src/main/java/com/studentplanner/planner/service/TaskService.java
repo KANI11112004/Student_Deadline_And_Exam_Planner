@@ -58,28 +58,9 @@ public class TaskService {
 
     // Helper Method
     private void validateTask(Task task) {
-        if (task == null) {
-            throw new InvalidTaskException("Task cannot be null.");
-        }
-
-        if (task.getTaskName() == null || task.getTaskName().trim().isEmpty()) {
-            throw new InvalidTaskException("Task name is required.");
-        }
-
-        if (task.getSubject() == null || task.getSubject().trim().isEmpty()) {
-            throw new InvalidTaskException("Subject is required.");
-        }
-
-        if (task.getDueDate() == null) {
-            throw new InvalidTaskException("Due date is required.");
-        }
 
         if (task.getDueDate().isBefore(LocalDate.now())) {
             throw new InvalidTaskException("Due date cannot be in the past.");
-        }
-
-        if (task.getPriority() == null) {
-            task.setPriority(TaskPriority.MEDIUM);
         }
     }
 
