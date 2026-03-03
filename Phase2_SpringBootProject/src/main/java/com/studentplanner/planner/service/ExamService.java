@@ -44,18 +44,6 @@ public class ExamService {
 
     //Helper Method
     private void validateExam(Exam exam){
-        if(exam==null){
-            throw new InvalidExamException("Exam cannot be null.");
-        }
-        if(exam.getExamSubject()==null || exam.getExamSubject().trim().isEmpty()){
-            throw new InvalidExamException("Exam suject is required.");
-        }
-        if(exam.getExamType()==null || exam.getExamType().trim().isEmpty()){
-            throw new InvalidExamException("Exam type is required.");
-        }
-        if(exam.getDueExamDate()==null){
-            throw new InvalidExamException("Exam Date is required.");
-        }
         if(exam.getDueExamDate().isBefore(LocalDate.now())){
             throw new InvalidExamException("Exam Date cannot be in the past.");
         }

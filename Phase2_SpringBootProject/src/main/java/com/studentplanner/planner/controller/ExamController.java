@@ -3,6 +3,9 @@ package com.studentplanner.planner.controller;
 import com.studentplanner.planner.dto.ExamRequestDTO;
 import com.studentplanner.planner.dto.ExamResponseDTO;
 import com.studentplanner.planner.service.ExamService;
+
+import jakarta.validation.Valid;
+
 import java.util.List;
 
 import org.springframework.web.bind.annotation.*;
@@ -19,7 +22,7 @@ public class ExamController {
     }
     //AddExam
     @PostMapping
-    public ExamResponseDTO addExam(@RequestBody ExamRequestDTO exam){
+    public ExamResponseDTO addExam(@RequestBody @Valid ExamRequestDTO exam){
         return examService.addExam(exam);
     }
 
@@ -37,7 +40,7 @@ public class ExamController {
 
     //Update Exam
     @PutMapping("/{id}")
-    public ExamResponseDTO updateExam(@PathVariable int id, @RequestBody ExamRequestDTO request){
+    public ExamResponseDTO updateExam(@PathVariable int id, @RequestBody @Valid ExamRequestDTO request){
         return examService.updateExam(id, request);
     }
 

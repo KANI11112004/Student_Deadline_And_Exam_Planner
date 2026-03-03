@@ -1,12 +1,17 @@
 package com.studentplanner.planner.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 
 public class ExamRequestDTO {
     //Fields
     private Integer id;
+    @NotBlank(message = "Exam subject cannot be blank.")
     private String examSubject;
+    @NotBlank(message = "Exam type cannot be blank.")
     private String examType;
+    @NotNull(message = "Due exam date is required.")
     private LocalDate dueExamDate;
 
     //Default Constructor
