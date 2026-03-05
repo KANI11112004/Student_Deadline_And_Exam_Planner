@@ -14,6 +14,7 @@ public class Task {
     private String subject;
     private LocalDate dueDate;
     private boolean isCompleted;
+    @Enumerated(EnumType.STRING)
     private TaskPriority priority;
 
     @ManyToOne
