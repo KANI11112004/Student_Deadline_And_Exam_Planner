@@ -6,8 +6,9 @@ import com.studentplanner.planner.model.TaskPriority;
 import com.studentplanner.planner.service.TaskService;
 
 import jakarta.validation.Valid;
-
 import org.springframework.web.bind.annotation.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
@@ -28,8 +29,11 @@ public class TaskController {
 
     //Get all tasks
     @GetMapping
-    public List<TaskResponseDTO> getTasks(@RequestParam(required = false)Boolean complete, @RequestParam(required = false)TaskPriority priority){
-        return taskService.getTasks(complete,priority);
+    public Page<TaskResponseDTO> getTasks(@RequestParam(required = false)Boolean complete, 
+    @RequestParam(required = false)TaskPriority priority,
+    @RequestParam(defaultValue = "0") int page,
+    @RequestParam(defaultValue = "5")int size){
+        return taskService.getTasks(complete,priority,page,size);
     }
 
     //Get Task by Id

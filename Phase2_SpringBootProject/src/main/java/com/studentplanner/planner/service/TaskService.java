@@ -1,6 +1,9 @@
 package com.studentplanner.planner.service;
 
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 
 import com.studentplanner.planner.dto.TaskRequestDTO;
 import com.studentplanner.planner.dto.TaskResponseDTO;
@@ -55,7 +58,6 @@ public class TaskService {
         return dto;
     }
 
-
     // Helper Method
     private void validateTask(Task task) {
 
@@ -79,23 +81,24 @@ public class TaskService {
     }
 
     // Read All Tasks
-    public List<TaskResponseDTO> getTasks(Boolean complete, TaskPriority priority) {
-        List<Task> tasks;
+    public Page<TaskResponseDTO> getTasks(Boolean complete, TaskPriority priority,int page, int size) {
+        Pageable pageable = PageRequest.of(page,size);
+        Page<Task> taskPage;
         
         //Applying filtering
         if (complete != null && priority != null) {
-            tasks = taskRepository.findByIsCompletedAndPriority(complete, priority);
+            taskPage = taskRepository.findByIsCompletedAndPriority(complete, priority,pageable);
         }
         else if (complete != null) {
-            tasks = taskRepository.findByIsCompleted(complete);
+            taskPage = taskRepository.findByIsCompleted(complete,pageable);
         }
         else if (priority != null) {
-            tasks =  taskRepository.findByPriority(priority);
+            taskPage =  taskRepository.findByPriority(priority,pageable);
         }else{
-            tasks =  taskRepository.findAll();
+            taskPage =  taskRepository.findAll(pageable);
         }
 
-        return tasks.stream().map(this::convertToDTO).toList();
+        return taskPage.map(this::convertToDTO);
     }
 
     // Read Task By Id
