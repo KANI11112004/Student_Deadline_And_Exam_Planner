@@ -9,6 +9,7 @@ import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 
 import java.util.List;
 
@@ -31,9 +32,8 @@ public class TaskController {
     @GetMapping
     public Page<TaskResponseDTO> getTasks(@RequestParam(required = false)Boolean complete, 
     @RequestParam(required = false)TaskPriority priority,
-    @RequestParam(defaultValue = "0") int page,
-    @RequestParam(defaultValue = "5")int size){
-        return taskService.getTasks(complete,priority,page,size);
+    @PageableDefault(size = 5) Pageable pageable){
+        return taskService.getTasks(complete,priority,pageable);
     }
 
     //Get Task by Id

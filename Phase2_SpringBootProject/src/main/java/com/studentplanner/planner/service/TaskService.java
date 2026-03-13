@@ -81,8 +81,7 @@ public class TaskService {
     }
 
     // Read All Tasks
-    public Page<TaskResponseDTO> getTasks(Boolean complete, TaskPriority priority,int page, int size) {
-        Pageable pageable = PageRequest.of(page,size);
+    public Page<TaskResponseDTO> getTasks(Boolean complete, TaskPriority priority,Pageable pageable) {
         Page<Task> taskPage;
         
         //Applying filtering
