@@ -6,9 +6,11 @@ import com.studentplanner.planner.service.ExamService;
 
 import jakarta.validation.Valid;
 
-import java.util.List;
 
 import org.springframework.web.bind.annotation.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 
 
 @RestController
@@ -28,8 +30,8 @@ public class ExamController {
 
     //Read All Exams
     @GetMapping
-    public List<ExamResponseDTO> readAllExams(){
-        return examService.readAllExams();
+    public Page<ExamResponseDTO> readAllExams(@PageableDefault(size = 5) Pageable pageable){
+        return examService.readAllExams(pageable);
     }
 
     //Read Exam By Id

@@ -2,6 +2,8 @@ package com.studentplanner.planner.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import com.studentplanner.planner.dto.ExamRequestDTO;
 import com.studentplanner.planner.dto.ExamResponseDTO;
@@ -10,7 +12,6 @@ import com.studentplanner.planner.exception.InvalidExamException;
 import com.studentplanner.planner.model.Exam;
 import com.studentplanner.planner.repository.ExamRepository;
 
-import java.util.List;
 import java.time.LocalDate;
 
 @Service
@@ -57,9 +58,10 @@ public class ExamService {
         return convertToExamResponseDTO(savedExam);
     }
     //Read all exams
-    public List<ExamResponseDTO> readAllExams(){
-        List<Exam> exams = examRepository.findAll();
-        return exams.stream().map(this::convertToExamResponseDTO).toList();
+    public Page<ExamResponseDTO> readAllExams(Pageable pageable){
+        Page<Exam> examPage = examRepository.findAll(pageable);
+
+        return examPage.map(this::convertToExamResponseDTO);
     }
     //Read exam by id
     public ExamResponseDTO getExamById(int id){
