@@ -18,6 +18,10 @@ public class Task {
     private TaskPriority priority;
 
     @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
+    @ManyToOne
     @JoinColumn(name = "exam_id", nullable = true)
     private Exam exam;
 
@@ -90,6 +94,9 @@ public class Task {
     }
     public void setExam(Exam exam){
         this.exam=exam;
+    }
+    public void setUser(User user){
+        this.user=user;
     }
 
     @Override

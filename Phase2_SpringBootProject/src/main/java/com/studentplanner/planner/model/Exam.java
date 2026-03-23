@@ -15,6 +15,10 @@ public class Exam {
     private String examType;
     private LocalDate dueExamDate;
 
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
     @OneToMany(mappedBy = "exam", cascade = CascadeType.ALL)
     private List<Task> tasks = new ArrayList<>();
 
@@ -54,6 +58,9 @@ public class Exam {
     }
     public void setDueExamDate(LocalDate newExamDate){
         this.dueExamDate=newExamDate;
+    }
+    public void setUser(User user){
+        this.user = user;
     }
 
     @Override

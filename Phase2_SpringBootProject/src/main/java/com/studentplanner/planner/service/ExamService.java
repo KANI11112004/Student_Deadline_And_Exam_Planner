@@ -7,20 +7,28 @@ import org.springframework.data.domain.Pageable;
 
 import com.studentplanner.planner.dto.ExamRequestDTO;
 import com.studentplanner.planner.dto.ExamResponseDTO;
+
 import com.studentplanner.planner.exception.ExamNotFoundException;
 import com.studentplanner.planner.exception.InvalidExamException;
+
 import com.studentplanner.planner.model.Exam;
+import com.studentplanner.planner.model.User;
+
 import com.studentplanner.planner.repository.ExamRepository;
+import com.studentplanner.planner.repository.UserRepository;
 
 import java.time.LocalDate;
 
 @Service
 public class ExamService {
-    @Autowired
-    private ExamRepository examRepository;
 
-    //Default Constructor
-    public ExamService(){
+    private ExamRepository examRepository;
+    private UserRepository userRepository;
+
+    //Constructor Injection
+    public ExamService(ExamRepository examRepository, UserRepository userRepository){
+        this.examRepository = examRepository;
+        this.userRepository = userRepository;
     }
 
     //Exam entity to ExamResponseDTO Conversion
@@ -54,6 +62,9 @@ public class ExamService {
     public ExamResponseDTO addExam(ExamRequestDTO exam){
         Exam examEntity = convertToExamEntity(exam);
         validateExam(examEntity);
+
+        User user = userRepository.findById(2L).orElseThrow(()->new RuntimeException("User not found."));
+        examEntity.setUser(user);
         Exam savedExam = examRepository.save(examEntity);
         return convertToExamResponseDTO(savedExam);
     }

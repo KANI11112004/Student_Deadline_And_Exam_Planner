@@ -2,7 +2,6 @@ package com.studentplanner.planner.service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
 import com.studentplanner.planner.dto.TaskRequestDTO;
@@ -13,10 +12,12 @@ import com.studentplanner.planner.exception.TaskNotFoundException;
 
 import com.studentplanner.planner.model.Exam;
 import com.studentplanner.planner.model.Task;
+import com.studentplanner.planner.model.User;
 import com.studentplanner.planner.model.TaskPriority;
 
 import com.studentplanner.planner.repository.ExamRepository;
 import com.studentplanner.planner.repository.TaskRepository;
+import com.studentplanner.planner.repository.UserRepository;
 
 import java.util.List;
 import java.time.LocalDate;
@@ -26,11 +27,13 @@ public class TaskService {
 
     private TaskRepository taskRepository;
     private ExamRepository examRepository;
+    private UserRepository userRepository;
 
     //Constructor Injection
-    public TaskService(TaskRepository taskRepository, ExamRepository examRepository){
+    public TaskService(TaskRepository taskRepository, ExamRepository examRepository, UserRepository userRepository){
         this.taskRepository=taskRepository;
         this.examRepository=examRepository;
+        this.userRepository=userRepository;
     }
 
     private Task convertToEntity(TaskRequestDTO request){
@@ -70,6 +73,9 @@ public class TaskService {
     public TaskResponseDTO addTask(TaskRequestDTO request){
         Task task = convertToEntity(request);
         validateTask(task);
+
+        User user = userRepository.findById(2L).orElseThrow(()->new RuntimeException("User not found."));
+        task.setUser(user);
         
         if(request.getExamId()!=null){
             Exam exam = examRepository.findById(request.getExamId()).orElseThrow(()->new ExamNotFoundException("Exam Not Found."));
