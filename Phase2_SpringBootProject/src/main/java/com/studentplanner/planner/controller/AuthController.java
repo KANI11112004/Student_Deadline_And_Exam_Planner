@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
 
 import com.studentplanner.planner.service.UserService;
+import com.studentplanner.planner.dto.LoginRequestDTO;
 import com.studentplanner.planner.dto.UserRequestDTO;
 
 @RestController
@@ -19,5 +20,10 @@ public class AuthController {
     public String register(@Valid @RequestBody UserRequestDTO userdDto){
         userService.registerUser(userdDto);
         return "User registered successfully.";
+    }
+
+    @PostMapping("/login")
+    public String login(@Valid @RequestBody LoginRequestDTO loginDto){
+        return userService.loginUser(loginDto);
     }
 }

@@ -6,7 +6,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.studentplanner.planner.repository.UserRepository;
 import com.studentplanner.planner.dto.UserRequestDTO;
+import com.studentplanner.planner.dto.LoginRequestDTO;
 import com.studentplanner.planner.exception.UserAreadyExistsException;
+import com.studentplanner.planner.exception.InvalidCredentialsException;
 import com.studentplanner.planner.model.Role;
 import com.studentplanner.planner.model.User;
 
@@ -38,5 +40,17 @@ public class UserService {
         user.setRole(Role.USER);
 
         userRepository.save(user);
+    }
+
+    public String loginUser(LoginRequestDTO dto){
+        //Find user by email
+        User user = userRepository.findByEmail(dto.getEmail()).orElseThrow(()-> new InvalidCredentialsException("Invalid email or password"));
+        
+        //Match password
+        if(!passwordEncoder.matches(dto.getPassword(), user.getPassword())){
+            throw new InvalidCredentialsException("Invalid email or password");
+        }
+
+        return "Login successful";
     }
 }

@@ -18,6 +18,17 @@ public class User {
     @Enumerated(EnumType.STRING)
     private Role role;
 
+    //Getters
+    public String getName(){
+        return name;
+    }
+    public String getEmail(){
+        return email;
+    }
+    public String getPassword(){
+        return password;
+    }
+
     //Setters
     public void setName(String name){
         this.name = name;
