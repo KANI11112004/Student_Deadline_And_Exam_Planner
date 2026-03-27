@@ -17,10 +17,12 @@ public class UserService {
     
     private UserRepository userRepository;
     private PasswordEncoder passwordEncoder;
+    private JwtService jwtService;
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder){
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder, JwtService jwtService){
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
     }
 
     public void registerUser(UserRequestDTO userDto){
@@ -51,6 +53,8 @@ public class UserService {
             throw new InvalidCredentialsException("Invalid email or password");
         }
 
-        return "Login successful";
+        String token = jwtService.generateToken(user.getEmail());
+
+        return token;
     }
 }

@@ -1,5 +1,6 @@
 package com.studentplanner.planner.controller;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
 
@@ -23,7 +24,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public String login(@Valid @RequestBody LoginRequestDTO loginDto){
-        return userService.loginUser(loginDto);
+    public ResponseEntity<String> login(@Valid @RequestBody LoginRequestDTO loginDto){
+        return ResponseEntity.ok(userService.loginUser(loginDto));
     }
 }
