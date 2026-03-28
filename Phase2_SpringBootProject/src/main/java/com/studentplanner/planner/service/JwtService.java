@@ -32,6 +32,7 @@ public class JwtService {
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
+    //Username extraction
     public String extractUsername(String token){
         return extractClaims(token,Claims::getSubject);
     }
@@ -45,5 +46,17 @@ public class JwtService {
         .build()
         .parseClaimsJws(token)
         .getBody();
+    }
+
+    //Token Validation
+    public boolean isTokenValid(String token, String username){
+        final String extractedUsername = extractUsername(token);
+        return (extractedUsername.equals(username) && !isTokenExpired(token));
+    }
+    public boolean isTokenExpired(String token){
+        return extractExpiration(token).before(new Date());
+    }
+    public Date extractExpiration(String token){
+        return extractClaims(token, Claims::getExpiration);
     }
 }
