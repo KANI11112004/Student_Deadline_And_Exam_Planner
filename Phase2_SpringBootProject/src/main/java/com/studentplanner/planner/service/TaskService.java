@@ -4,6 +4,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+
 import com.studentplanner.planner.dto.TaskRequestDTO;
 import com.studentplanner.planner.dto.TaskResponseDTO;
 import com.studentplanner.planner.exception.ExamNotFoundException;
@@ -17,7 +20,7 @@ import com.studentplanner.planner.model.TaskPriority;
 
 import com.studentplanner.planner.repository.ExamRepository;
 import com.studentplanner.planner.repository.TaskRepository;
-import com.studentplanner.planner.repository.UserRepository;
+
 
 import java.util.List;
 import java.time.LocalDate;
@@ -27,13 +30,11 @@ public class TaskService {
 
     private TaskRepository taskRepository;
     private ExamRepository examRepository;
-    private UserRepository userRepository;
 
     //Constructor Injection
-    public TaskService(TaskRepository taskRepository, ExamRepository examRepository, UserRepository userRepository){
+    public TaskService(TaskRepository taskRepository, ExamRepository examRepository){
         this.taskRepository=taskRepository;
         this.examRepository=examRepository;
-        this.userRepository=userRepository;
     }
 
     private Task convertToEntity(TaskRequestDTO request){
@@ -61,7 +62,7 @@ public class TaskService {
         return dto;
     }
 
-    // Helper Method
+    // Helper Methods
     private void validateTask(Task task) {
 
         if (task.getDueDate().isBefore(LocalDate.now())) {
@@ -69,12 +70,17 @@ public class TaskService {
         }
     }
 
+    private User getCurrentUser(){
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        return (User)authentication.getPrincipal();
+    }
+
     //Add Task
     public TaskResponseDTO addTask(TaskRequestDTO request){
         Task task = convertToEntity(request);
         validateTask(task);
 
-        User user = userRepository.findById(2L).orElseThrow(()->new RuntimeException("User not found."));
+        User user = getCurrentUser();
         task.setUser(user);
         
         if(request.getExamId()!=null){
@@ -88,19 +94,20 @@ public class TaskService {
 
     // Read All Tasks
     public Page<TaskResponseDTO> getTasks(Boolean complete, TaskPriority priority,Pageable pageable) {
+        User user = getCurrentUser();
         Page<Task> taskPage;
         
         //Applying filtering
         if (complete != null && priority != null) {
-            taskPage = taskRepository.findByIsCompletedAndPriority(complete, priority,pageable);
+            taskPage = taskRepository.findByUserAndIsCompletedAndPriority(user,complete, priority,pageable);
         }
         else if (complete != null) {
-            taskPage = taskRepository.findByIsCompleted(complete,pageable);
+            taskPage = taskRepository.findByUserAndIsCompleted(user,complete,pageable);
         }
         else if (priority != null) {
-            taskPage =  taskRepository.findByPriority(priority,pageable);
+            taskPage =  taskRepository.findByUserAndPriority(user,priority,pageable);
         }else{
-            taskPage =  taskRepository.findAll(pageable);
+            taskPage =  taskRepository.findByUser(user,pageable);
         }
 
         return taskPage.map(this::convertToDTO);
@@ -108,14 +115,17 @@ public class TaskService {
 
     // Read Task By Id
     public TaskResponseDTO getTaskById(Integer id) {
-        Task task = taskRepository.findById(id)
+        User user = getCurrentUser();
+        Task task = taskRepository.findByUserAndId(user,id)
                 .orElseThrow(() -> new TaskNotFoundException("Task with id " + id + " not found."));
+        
         return convertToDTO(task);        
     }
 
     // Update Task
     public TaskResponseDTO updateTask(int id, TaskRequestDTO updatedTask) {
-        Task task = taskRepository.findById(id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));
+        User user = getCurrentUser();
+        Task task = taskRepository.findByUserAndId(user,id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));
         
         task.setTaskName(updatedTask.getTaskName());
         task.setSubject(updatedTask.getSubject());
@@ -136,13 +146,15 @@ public class TaskService {
 
     // Delete Task
     public void deleteTask(int id) {
-        Task task = taskRepository.findById(id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));
+        User user = getCurrentUser();
+        Task task = taskRepository.findByUserAndId(user,id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));
         taskRepository.delete(task);
     }
 
     // Mark as Completed
     public TaskResponseDTO markAsCompleted(int id) {
-        Task task = taskRepository.findById(id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));
+        User user = getCurrentUser();
+        Task task = taskRepository.findByUserAndId(user,id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));
         if (!task.isCompleted()) {
             task.setCompleted(true);
             Task markedTask = taskRepository.save(task);
@@ -153,7 +165,8 @@ public class TaskService {
 
     // Change Priority
     public TaskResponseDTO changePriority(int id, TaskPriority priority) {
-        Task task = taskRepository.findById(id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));
+        User user = getCurrentUser();
+        Task task = taskRepository.findByUserAndId(user,id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));
         task.setPriority(priority);
         Task prioritySetTask = taskRepository.save(task);
         return convertToDTO(prioritySetTask);
@@ -161,7 +174,8 @@ public class TaskService {
 
     // Get Overdue Tasks
     public List<TaskResponseDTO> getOverdueTasks() {
-        List<Task> tasks = taskRepository.findByIsCompletedFalseAndDueDateBefore(LocalDate.now());
+        User user = getCurrentUser();
+        List<Task> tasks = taskRepository.findByUserAndIsCompletedFalseAndDueDateBefore(user,LocalDate.now());
         return tasks.stream().map(this::convertToDTO).toList();
     }
 }

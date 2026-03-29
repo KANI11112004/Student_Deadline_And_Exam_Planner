@@ -68,6 +68,9 @@ public class Task {
     public Exam getExam(){
         return exam;
     }
+    public User getUser(){
+        return user;
+    }
 
     // Setters
     public void setId(Integer id){
