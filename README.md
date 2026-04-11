@@ -1,94 +1,67 @@
-# 📚 Student Deadline & Exam Planner (Console-Based)
+# Student Deadline & Exam Planner
 
-A **console-based Java application** to help students manage their **tasks (deadlines)** and **exams** efficiently.  
-This project is designed with a **clear separation of concerns** and is planned to evolve into a **full-stack Java application** in later phases.
+A full-stack enterprise-pattern application designed for academic management. This system allows multiple users to securely track deadlines and exams, ensuring strict data isolation through stateless authentication.
 
----
+## 🚀 Technical Architecture
 
-## 🚀 Features
+### **Backend**
+* **Framework:** Spring Boot 3.2.5 (Java 17)
+* **Security:** Spring Security with **JWT (JSON Web Tokens)** for stateless, secure authentication.
+* **Persistence:** PostgreSQL with Hibernate JPA.
+* **Date Handling:** Modern `java.time.LocalDate` for precision and timezone consistency.
+* **Key Patterns:** DTO (Data Transfer Object) layering and Global Exception Handling.
 
-### ✅ Task Management
-- Add a new task with:
-  - Task name
-  - Subject
-  - Due date
-- View all tasks
-- Update existing tasks
-- Delete tasks
-- Mark tasks as completed
-- Automatic ID assignment (system-managed)
-- Validation to prevent past due dates
+### **Frontend (In Development)**
+* **Framework:** React
+* **Build Tool:** Vite
+* **Environment:** Node.js
 
-### 📝 Exam Management
-- Add exams with:
-  - Subject
-  - Exam type
-  - Exam date
-- View all exams
-- Update exam details
-- Delete exams
-- Automatic ID assignment
-- Validation to prevent past exam dates
+## 🛠️ Core Features
 
----
+* **Multi-User Isolation:** Secure registration and login. Users can only access, create, or modify their own academic data.
+* **Deadline Management:** Full CRUD operations for tracking assignments and projects with a focus on backend stability.
+* **Exam Planning:** Dedicated schema and logic for managing assessment dates and preparations.
+* **RESTful API:** Clean separation of concerns with standardized JSON responses.
 
-## 🏗️ Project Structure
-<br>
-Student-Planner/<br>
-│<br>
-├── src/<br>
-│ ├── model/<br>
-│ │ ├── Task.java # Task entity<br>
-│ │ └── Exam.java # Exam entity<br>
-│ │<br>
-│ ├── service/<br>
-│ │ └── PlannerService.java # Business logic & CRUD operations<br>
-│ │<br>
-│ └── Main.java # Console UI & user interaction<br>
-│<br>
-├── README.md<br>
-└── LICENSE<br>
-<br>
+## 📂 Project Structure
 
----
+```text
+.
+├── backend/           # Spring Boot API (Java 17, Maven)
+├── frontend/          # React + Vite application (Work in Progress)
+└── README.md          # Project documentation
+```
 
-## 🧠 Design Approach
+## 🏁 Getting Started
 
-**Model Layer (`model`)**
-- Represents real-world entities (`Task`, `Exam`)
-- Uses **encapsulation** (private fields + getters/setters)
-- Custom `toString()` for clean display
+### **Prerequisites**
+* JDK 17
+* PostgreSQL
+* Node.js & npm (for frontend development)
 
-**Service Layer (`service`)**
-- Core logic of the application
-- Handles CRUD operations
-- Manages auto-increment IDs
-- Contains validation rules (e.g., date validation)
-- Uses `List` interface with `ArrayList` implementation
+### **Installation & Setup**
 
-**Main Layer**
-- Handles user input/output
-- Displays menus
-- Delegates logic to `PlannerService`
-- Keeps UI separate from business logic
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/KANI11112004/Student_Deadline_And_Exam_Planner.git](https://github.com/KANI11112004/Student_Deadline_And_Exam_Planner.git)
+   ```
+
+2. **Backend Configuration:**
+   * Navigate to the backend directory: `cd backend`
+   * Update `src/main/resources/application.properties` with your PostgreSQL database credentials.
+   * Run the application:
+     ```bash
+     ./mvnw spring-boot:run
+     ```
+
+3. **Frontend Configuration:**
+   * Navigate to the frontend directory: `cd frontend`
+   * *Note: Initialize your React project here using Vite:*
+     ```bash
+     npm create vite@latest .
+     ```
 
 ---
-
-## 🛠️ Technologies Used
-
-- **Java (Core Java)**
-
-
-## 🎯 Learning Outcome
-
-This project was built with a strong focus on:
-- Writing understandable and explainable code
-- Avoiding copy-paste without comprehension
-- Preparing for technical interviews with full clarity of design decisions
-
----
-
-## 👩‍💻 Author
-
-**Kanishka Joshi**  
-B.Tech Student | Aspiring Java Developer
+**Author:** Kanishka  
+*Computer Science Engineering Student | Backend Engineering Focus*
+```
