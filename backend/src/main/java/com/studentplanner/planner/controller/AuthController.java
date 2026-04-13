@@ -8,6 +8,7 @@ import com.studentplanner.planner.service.UserService;
 import com.studentplanner.planner.dto.LoginRequestDTO;
 import com.studentplanner.planner.dto.UserRequestDTO;
 
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/auth")
 public class AuthController {

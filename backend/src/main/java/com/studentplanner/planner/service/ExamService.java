@@ -16,7 +16,6 @@ import com.studentplanner.planner.model.Exam;
 import com.studentplanner.planner.model.User;
 
 import com.studentplanner.planner.repository.ExamRepository;
-import com.studentplanner.planner.repository.UserRepository;
 
 import java.time.LocalDate;
 
@@ -24,12 +23,10 @@ import java.time.LocalDate;
 public class ExamService {
 
     private ExamRepository examRepository;
-    private UserRepository userRepository;
 
     //Constructor Injection
-    public ExamService(ExamRepository examRepository, UserRepository userRepository){
+    public ExamService(ExamRepository examRepository){
         this.examRepository = examRepository;
-        this.userRepository = userRepository;
     }
 
     //Exam entity to ExamResponseDTO Conversion
