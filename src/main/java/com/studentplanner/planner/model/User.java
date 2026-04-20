@@ -1,6 +1,8 @@
 package com.studentplanner.planner.model;
 
 import jakarta.persistence.*;
+import java.util.List;
+import java.util.ArrayList;
 
 @Entity
 @Table(name = "app_users")
@@ -18,31 +20,43 @@ public class User {
     @Enumerated(EnumType.STRING)
     private Role role;
 
-    //Getters
-    public Long getId(){
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<Task> tasks = new ArrayList<>();
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<Exam> exams = new ArrayList<>();
+
+    // Getters
+    public Long getId() {
         return id;
     }
-    public String getName(){
+
+    public String getName() {
         return name;
     }
-    public String getEmail(){
+
+    public String getEmail() {
         return email;
     }
-    public String getPassword(){
+
+    public String getPassword() {
         return password;
     }
 
-    //Setters
-    public void setName(String name){
+    // Setters
+    public void setName(String name) {
         this.name = name;
     }
-    public void setEmail(String email){
+
+    public void setEmail(String email) {
         this.email = email;
     }
-    public void setPassword(String password){
+
+    public void setPassword(String password) {
         this.password = password;
     }
-    public void setRole(Role role){
+
+    public void setRole(Role role) {
         this.role = role;
     }
 }

@@ -19,7 +19,7 @@ public class Exam {
     @JoinColumn(name = "user_id")
     private User user;
 
-    @OneToMany(mappedBy = "exam", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "exam", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Task> tasks = new ArrayList<>();
 
 
