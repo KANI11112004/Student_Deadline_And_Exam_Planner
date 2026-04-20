@@ -22,9 +22,11 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Excepti
     http
         .csrf(csrf -> csrf.disable())
         .authorizeHttpRequests(auth -> auth
-            .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
-            .anyRequest().authenticated()
-        )
+    .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
+    // ADD THIS LINE
+    .requestMatchers("/auth/**").permitAll() 
+    .anyRequest().authenticated()
+)
         // This tells Spring to use your JWT filter before checking login
         .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
