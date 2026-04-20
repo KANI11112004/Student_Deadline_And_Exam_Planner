@@ -17,20 +17,19 @@ public class SecurityConfig {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
     }
     
-    @Bean
-    public SecurityFilterChain
-    securityFilterChain(HttpSecurity http) throws Exception{
+   @Bean
+public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    http
+        .csrf(csrf -> csrf.disable())
+        .authorizeHttpRequests(auth -> auth
+            .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
+            .anyRequest().authenticated()
+        )
+        // This tells Spring to use your JWT filter before checking login
+        .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
-        http
-        .csrf(csrf-> csrf.disable())
-        .authorizeHttpRequests(auth->auth
-        .requestMatchers("/auth/signup","auth/login").permitAll()
-        .anyRequest().authenticated()
-    )
-    .addFilterBefore(jwtAuthenticationFilter,UsernamePasswordAuthenticationFilter.class);
-    
     return http.build();
-    }
+}
 
     @Bean
     public PasswordEncoder passwordEncoder(){
