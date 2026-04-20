@@ -13,7 +13,7 @@ import org.springframework.data.web.PageableDefault;
 
 import java.util.List;
 
-@CrossOrigin(origins = "http://localhost:5173")
+
 @RestController
 @RequestMapping("/tasks")
 public class TaskController {
