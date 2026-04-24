@@ -7,7 +7,7 @@ import java.time.LocalDate;
 public class TaskRequestDTO {
 
     //Fields
-    private Integer id;
+    private Long id;
     @NotBlank(message = "Task name cannot be empty.")
     private String taskName;
     @NotBlank(message = "Subject cannot be empty.")
@@ -17,13 +17,13 @@ public class TaskRequestDTO {
     private boolean completed;
     @NotBlank(message = "Priority cannot be empty.")
     private String priority;
-    private Integer examId;
+    private Long examId;
 
     //Default Constructor
     public TaskRequestDTO(){}
 
     //Parameterised Constructor
-    public TaskRequestDTO(Integer id, String taskName, String subject, boolean completed, LocalDate dueDate, String priority,Integer examId){
+    public TaskRequestDTO(Long id, String taskName, String subject, boolean completed, LocalDate dueDate, String priority,Long examId){
         this.id = id;
         this.taskName = taskName;
         this.subject = subject;
@@ -34,7 +34,7 @@ public class TaskRequestDTO {
     }
 
     //Getters
-    public Integer getId(){
+    public Long getId(){
         return id;
     }
     public String getTaskName(){
@@ -52,7 +52,7 @@ public class TaskRequestDTO {
     public String getPriority(){
         return priority;
     }
-    public Integer getExamId(){
+    public Long getExamId(){
         return examId;
     }
 
@@ -72,7 +72,7 @@ public class TaskRequestDTO {
     public void setPriority(String newPriority){
         this.priority=newPriority;
     }
-    public void setExamId(Integer examId){
+    public void setExamId(Long examId){
         this.examId=examId;
     }
 }

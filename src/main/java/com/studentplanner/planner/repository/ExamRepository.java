@@ -9,7 +9,7 @@ import org.springframework.data.domain.Page;
 
 import java.util.Optional;
 
-public interface ExamRepository extends JpaRepository<Exam,Integer>{
+public interface ExamRepository extends JpaRepository<Exam,Long>{
     Page<Exam> findByUser(User user,Pageable pageable);
-    Optional<Exam> findByUserAndId(User user, Integer id);
+    Optional<Exam> findByUserAndId(User user, Long id);
 }

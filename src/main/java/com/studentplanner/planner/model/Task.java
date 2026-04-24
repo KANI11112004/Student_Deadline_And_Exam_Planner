@@ -8,7 +8,7 @@ import java.time.LocalDate;
 public class Task {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
     private String taskName;
     private String subject;
@@ -31,7 +31,7 @@ public class Task {
     }
 
     // Parameterised Constructor
-    public Task(Integer id, String taskName, String subject, LocalDate dueDate, TaskPriority priority) {
+    public Task(Long id, String taskName, String subject, LocalDate dueDate, TaskPriority priority) {
         this.id = id;
         this.taskName = taskName;
         this.subject = subject;
@@ -41,7 +41,7 @@ public class Task {
     }
 
     // Getters
-    public Integer getId() {
+    public Long getId() {
         return id;
     }
 
@@ -73,7 +73,7 @@ public class Task {
     }
 
     // Setters
-    public void setId(Integer id){
+    public void setId(Long id){
         this.id=id;
     }
     public void setTaskName(String newTaskName) {

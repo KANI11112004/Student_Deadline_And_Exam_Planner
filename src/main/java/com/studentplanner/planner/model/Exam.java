@@ -10,7 +10,7 @@ import java.util.ArrayList;
 public class Exam {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
     private String examSubject;
     private String examType;
     private LocalDate dueExamDate;
@@ -28,7 +28,7 @@ public class Exam {
     }
 
     //Parameterised Constructor
-    public Exam(Integer id, String examSubject, String examType, LocalDate dueExamDate){
+    public Exam(Long id, String examSubject, String examType, LocalDate dueExamDate){
         this.id=id;
         this.examSubject=examSubject;
         this.examType=examType;
@@ -36,7 +36,7 @@ public class Exam {
     }
 
     //Getters
-    public Integer getId(){
+    public Long getId(){
         return id;
     }
     public String getExamSubject(){

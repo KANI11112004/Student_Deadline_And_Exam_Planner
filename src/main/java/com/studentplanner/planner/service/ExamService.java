@@ -80,13 +80,13 @@ public class ExamService {
         return examPage.map(this::convertToExamResponseDTO);
     }
     //Read exam by id
-    public ExamResponseDTO getExamById(int id){
+    public ExamResponseDTO getExamById(Long id){
         User user = getUser();
         Exam exam = examRepository.findByUserAndId(user,id).orElseThrow(()-> new ExamNotFoundException("Exam with id "+id+" not found."));
         return convertToExamResponseDTO(exam);
     }
     //Update Exam
-    public ExamResponseDTO updateExam(int id, ExamRequestDTO request){
+    public ExamResponseDTO updateExam(Long id, ExamRequestDTO request){
         User user = getUser();
         Exam exam = examRepository.findByUserAndId(user,id).orElseThrow(()-> new ExamNotFoundException("Exam with id "+id+ "not found."));
         
@@ -98,7 +98,7 @@ public class ExamService {
         return convertToExamResponseDTO(updatedExam);
     }
     //Delete Exam
-    public void deleteExam(int id){
+    public void deleteExam(Long id){
         User user = getUser();
         Exam exam = examRepository.findByUserAndId(user,id).orElseThrow(()-> new ExamNotFoundException("Exam with id "+id+ "not found."));
         examRepository.delete(exam);

@@ -39,31 +39,31 @@ public class TaskController {
 
     //Get Task by Id
     @GetMapping("/{id}")
-    public TaskResponseDTO getTaskById(@PathVariable Integer id){
+    public TaskResponseDTO getTaskById(@PathVariable Long id){
         return taskService.getTaskById(id);
     }
 
     //Update Task
     @PutMapping("/{id}")
-    public TaskResponseDTO updateTask(@PathVariable int id, @RequestBody @Valid TaskRequestDTO updatedTask){
+    public TaskResponseDTO updateTask(@PathVariable Long id, @RequestBody @Valid TaskRequestDTO updatedTask){
         return taskService.updateTask(id,updatedTask);
     }
 
     //Delete Task
     @DeleteMapping("/{id}")
-    public void deleteTask(@PathVariable int id){
+    public void deleteTask(@PathVariable Long id){
         taskService.deleteTask(id);
     }
 
     //Mark as Completed
     @PatchMapping("/{id}/complete")
-    public TaskResponseDTO markAsCompleted(@PathVariable int id){
+    public TaskResponseDTO markAsCompleted(@PathVariable Long id){
         return taskService.markAsCompleted(id);
     }
 
     //Change Priority
     @PatchMapping("/{id}/priority")
-    public TaskResponseDTO changePriority(@PathVariable int id, @RequestParam TaskPriority priority){
+    public TaskResponseDTO changePriority(@PathVariable Long id, @RequestParam TaskPriority priority){
         return taskService.changePriority(id, priority);
     }
 

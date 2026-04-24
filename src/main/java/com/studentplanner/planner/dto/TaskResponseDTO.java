@@ -4,19 +4,19 @@ import java.time.LocalDate;
 
 public class TaskResponseDTO {
     //Fields
-    private Integer id;
+    private Long id;
     private String taskName;
     private String subject;
     private LocalDate dueDate;
     private boolean completed;
     private String priority;
-    private Integer examId;
+    private Long examId;
 
     //Default Constructor
     public TaskResponseDTO(){}
 
     //Parameterised Constructor
-    public TaskResponseDTO(Integer id, String taskName, String subject, boolean completed, LocalDate dueDate, String priority,Integer examId){
+    public TaskResponseDTO(Long id, String taskName, String subject, boolean completed, LocalDate dueDate, String priority,Long examId){
         this.id = id;
         this.taskName = taskName;
         this.subject = subject;
@@ -27,7 +27,7 @@ public class TaskResponseDTO {
     }
 
     //Getters
-    public Integer getId(){
+    public Long getId(){
         return id;
     }
     public String getTaskName(){
@@ -45,12 +45,12 @@ public class TaskResponseDTO {
     public String getPriority(){
         return priority;
     }
-    public Integer getExamId(){
+    public Long getExamId(){
         return examId;
     }
 
     //Setters
-    public void setId(Integer id){
+    public void setId(Long id){
         this.id=id;
     }
     public void setTaskName(String newTaskName){
@@ -68,7 +68,7 @@ public class TaskResponseDTO {
     public void setPriority(String newPriority){
         this.priority=newPriority;
     }
-    public void setExamId(Integer examId){
+    public void setExamId(Long examId){
         this.examId=examId;
     }
 }

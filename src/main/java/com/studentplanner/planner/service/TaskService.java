@@ -114,7 +114,7 @@ public class TaskService {
     }
 
     // Read Task By Id
-    public TaskResponseDTO getTaskById(Integer id) {
+    public TaskResponseDTO getTaskById(Long id) {
         User user = getCurrentUser();
         Task task = taskRepository.findByUserAndId(user,id)
                 .orElseThrow(() -> new TaskNotFoundException("Task with id " + id + " not found."));
@@ -123,7 +123,7 @@ public class TaskService {
     }
 
     // Update Task
-    public TaskResponseDTO updateTask(int id, TaskRequestDTO updatedTask) {
+    public TaskResponseDTO updateTask(Long id, TaskRequestDTO updatedTask) {
         User user = getCurrentUser();
         Task task = taskRepository.findByUserAndId(user,id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));
         
@@ -145,14 +145,14 @@ public class TaskService {
     }
 
     // Delete Task
-    public void deleteTask(int id) {
+    public void deleteTask(Long id) {
         User user = getCurrentUser();
         Task task = taskRepository.findByUserAndId(user,id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));
         taskRepository.delete(task);
     }
 
     // Mark as Completed
-    public TaskResponseDTO markAsCompleted(int id) {
+    public TaskResponseDTO markAsCompleted(Long id) {
         User user = getCurrentUser();
         Task task = taskRepository.findByUserAndId(user,id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));
         if (!task.isCompleted()) {
@@ -164,7 +164,7 @@ public class TaskService {
     }
 
     // Change Priority
-    public TaskResponseDTO changePriority(int id, TaskPriority priority) {
+    public TaskResponseDTO changePriority(Long id, TaskPriority priority) {
         User user = getCurrentUser();
         Task task = taskRepository.findByUserAndId(user,id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));
         task.setPriority(priority);

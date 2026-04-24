@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 public class ExamResponseDTO {
     //Fields
-    private Integer id;
+    private Long id;
     private String examSubject;
     private String examType;
     private LocalDate dueExamDate;
@@ -13,7 +13,7 @@ public class ExamResponseDTO {
     public ExamResponseDTO(){}
 
     //Parameterized Constructor
-    public ExamResponseDTO(Integer id, String examSubject, String examType, LocalDate dueExamDate){
+    public ExamResponseDTO(Long id, String examSubject, String examType, LocalDate dueExamDate){
         this.id=id;
         this.examSubject=examSubject;
         this.examType=examType;
@@ -21,7 +21,7 @@ public class ExamResponseDTO {
     }
 
     //Getters
-    public Integer getId(){
+    public Long getId(){
         return id;
     }
     public String getExamSubject(){

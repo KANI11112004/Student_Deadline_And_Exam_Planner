@@ -36,19 +36,19 @@ public class ExamController {
 
     //Read Exam By Id
     @GetMapping("/{id}")
-    public ExamResponseDTO readExamById(@PathVariable int id){
+    public ExamResponseDTO readExamById(@PathVariable Long id){
         return examService.getExamById(id);
     }
 
     //Update Exam
     @PutMapping("/{id}")
-    public ExamResponseDTO updateExam(@PathVariable int id, @RequestBody @Valid ExamRequestDTO request){
+    public ExamResponseDTO updateExam(@PathVariable Long id, @RequestBody @Valid ExamRequestDTO request){
         return examService.updateExam(id, request);
     }
 
     //Delete Exam
     @DeleteMapping("/{id}")
-    public void deleteExam(@PathVariable int id){
+    public void deleteExam(@PathVariable Long id){
         examService.deleteExam(id);
     }
 

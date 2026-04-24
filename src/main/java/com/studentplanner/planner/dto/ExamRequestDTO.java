@@ -6,7 +6,7 @@ import java.time.LocalDate;
 
 public class ExamRequestDTO {
     //Fields
-    private Integer id;
+    private Long id;
     @NotBlank(message = "Exam subject cannot be blank.")
     private String examSubject;
     @NotBlank(message = "Exam type cannot be blank.")
@@ -18,7 +18,7 @@ public class ExamRequestDTO {
     public ExamRequestDTO(){}
 
     //Parameterized Constructor
-    public ExamRequestDTO(Integer id, String examSubject, String examType, LocalDate dueExamDate){
+    public ExamRequestDTO(Long id, String examSubject, String examType, LocalDate dueExamDate){
         this.id=id;
         this.examSubject=examSubject;
         this.examType=examType;
@@ -26,7 +26,7 @@ public class ExamRequestDTO {
     }
 
     //Getters
-    public Integer getId(){
+    public Long getId(){
         return id;
     }
     public String getExamSubject(){
