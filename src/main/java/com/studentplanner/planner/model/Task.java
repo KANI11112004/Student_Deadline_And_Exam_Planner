@@ -13,7 +13,7 @@ public class Task {
     private String taskName;
     private String subject;
     private LocalDate dueDate;
-    private boolean isCompleted;
+    private boolean isCompleted=false;
     @Enumerated(EnumType.STRING)
     private TaskPriority priority;
 
@@ -25,14 +25,11 @@ public class Task {
     @JoinColumn(name = "exam_id", nullable = true)
     private Exam exam;
 
-    // Default Constructor
-    public Task() {
-        this.isCompleted = false;
-    }
+    // No-arg Constructor
+    public Task() {}
 
     // Parameterised Constructor
-    public Task(Long id, String taskName, String subject, LocalDate dueDate, TaskPriority priority) {
-        this.id = id;
+    public Task(String taskName, String subject, LocalDate dueDate, TaskPriority priority) {
         this.taskName = taskName;
         this.subject = subject;
         this.dueDate = dueDate;
@@ -73,9 +70,6 @@ public class Task {
     }
 
     // Setters
-    public void setId(Long id){
-        this.id=id;
-    }
     public void setTaskName(String newTaskName) {
         this.taskName = newTaskName;
     }
@@ -84,7 +78,7 @@ public class Task {
         this.subject = newSubject;
     }
 
-    public void setDate(LocalDate newDate) {
+    public void setDueDate(LocalDate newDate) {
         this.dueDate = newDate;
     }
 
@@ -108,7 +102,8 @@ public class Task {
                 ", TaskName: " + taskName +
                 ", Subject: " + subject +
                 ", DueDate: " + dueDate +
-                ", Status: " + (isCompleted ? "Completed" : "Pending");
+                ", Status: " + (isCompleted ? "Completed" : "Pending")+
+                ", Priority: " + priority;
     }
 
 }

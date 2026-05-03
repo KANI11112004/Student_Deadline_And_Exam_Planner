@@ -41,7 +41,7 @@ public class TaskService {
         Task task = new Task();
             task.setTaskName(request.getTaskName());
             task.setSubject(request.getSubject());
-            task.setDate(request.getDueDate());
+            task.setDueDate(request.getDueDate());
             task.setPriority(TaskPriority.valueOf(request.getPriority()));
             task.setCompleted(false);
             return task;
@@ -129,7 +129,7 @@ public class TaskService {
         
         task.setTaskName(updatedTask.getTaskName());
         task.setSubject(updatedTask.getSubject());
-        task.setDate(updatedTask.getDueDate());
+        task.setDueDate(updatedTask.getDueDate());
         task.setPriority(TaskPriority.valueOf(updatedTask.getPriority()));
 
         validateTask(task);

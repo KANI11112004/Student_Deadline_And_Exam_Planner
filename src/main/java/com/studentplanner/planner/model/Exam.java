@@ -23,13 +23,11 @@ public class Exam {
     private List<Task> tasks = new ArrayList<>();
 
 
-    //Default Constructor
-    public Exam(){
-    }
+    //No-arg Constructor
+    public Exam(){}
 
     //Parameterised Constructor
-    public Exam(Long id, String examSubject, String examType, LocalDate dueExamDate){
-        this.id=id;
+    public Exam(String examSubject, String examType, LocalDate dueExamDate){
         this.examSubject=examSubject;
         this.examType=examType;
         this.dueExamDate=dueExamDate;
