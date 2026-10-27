@@ -9,7 +9,6 @@ import com.studentplanner.planner.dto.UserRequestDTO;
 import com.studentplanner.planner.dto.LoginRequestDTO;
 import com.studentplanner.planner.exception.UserAreadyExistsException;
 import com.studentplanner.planner.exception.InvalidCredentialsException;
-import com.studentplanner.planner.model.Role;
 import com.studentplanner.planner.model.User;
 
 @Service
@@ -37,9 +36,6 @@ public class UserService {
 
         //Encrypt password
         user.setPassword(passwordEncoder.encode(userDto.getPassword()));
-
-        //Default role
-        user.setRole(Role.USER);
 
         userRepository.save(user);
     }
