@@ -9,14 +9,13 @@ import com.studentplanner.planner.model.User;
 import com.studentplanner.planner.model.TaskPriority;
 import java.time.LocalDate;
 
-import java.util.List;
 import java.util.Optional;
 
 public interface TaskRepository extends JpaRepository<Task,Long>{
     Page<Task> findByUserAndIsCompleted(User user,boolean complete, Pageable pageable);
     Page<Task> findByUserAndPriority(User user,TaskPriority priority,Pageable pageable);
     Page<Task> findByUserAndIsCompletedAndPriority(User user,boolean complete, TaskPriority priority,Pageable pageable);
-    List<Task> findByUserAndIsCompletedFalseAndDueDateBefore(User user,LocalDate dueDate);
+    Page<Task> findByUserAndIsCompletedFalseAndDueDateBefore(User user,LocalDate dueDate,Pageable pageable);
     Page<Task> findByUser(User user, Pageable pageable);
     Optional<Task> findByUserAndId(User user, Long id); 
 }

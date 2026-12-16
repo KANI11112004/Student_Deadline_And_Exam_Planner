@@ -1,6 +1,7 @@
 package com.studentplanner.planner.service;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -21,15 +22,13 @@ import com.studentplanner.planner.model.TaskPriority;
 import com.studentplanner.planner.repository.ExamRepository;
 import com.studentplanner.planner.repository.TaskRepository;
 
-
-import java.util.List;
 import java.time.LocalDate;
 
 @Service
 public class TaskService {
 
-    private TaskRepository taskRepository;
-    private ExamRepository examRepository;
+    private final TaskRepository taskRepository;
+    private final ExamRepository examRepository;
 
     //Constructor Injection
     public TaskService(TaskRepository taskRepository, ExamRepository examRepository){
@@ -76,6 +75,7 @@ public class TaskService {
     }
 
     //Add Task
+    @Transactional
     public TaskResponseDTO addTask(TaskRequestDTO request){
         Task task = convertToEntity(request);
         validateTask(task);
@@ -84,7 +84,7 @@ public class TaskService {
         task.setUser(user);
         
         if(request.getExamId()!=null){
-            Exam exam = examRepository.findById(request.getExamId()).orElseThrow(()->new ExamNotFoundException("Exam Not Found."));
+            Exam exam = examRepository.findByUserAndId(user, request.getExamId()).orElseThrow(()->new ExamNotFoundException("Exam Not Found."));
             task.setExam(exam);
         }
 
@@ -123,6 +123,7 @@ public class TaskService {
     }
 
     // Update Task
+    @Transactional
     public TaskResponseDTO updateTask(Long id, TaskRequestDTO updatedTask) {
         User user = getCurrentUser();
         Task task = taskRepository.findByUserAndId(user,id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));
@@ -134,7 +135,7 @@ public class TaskService {
 
         validateTask(task);
         if(updatedTask.getExamId()!=null){
-            Exam exam = examRepository.findById(updatedTask.getExamId()).orElseThrow(()->new ExamNotFoundException("Exam not found."));
+            Exam exam = examRepository.findByUserAndId(user, updatedTask.getExamId()).orElseThrow(()->new ExamNotFoundException("Exam not found."));
             task.setExam(exam);
         }else{
             task.setExam(null);
@@ -145,6 +146,7 @@ public class TaskService {
     }
 
     // Delete Task
+    @Transactional
     public void deleteTask(Long id) {
         User user = getCurrentUser();
         Task task = taskRepository.findByUserAndId(user,id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));
@@ -152,6 +154,7 @@ public class TaskService {
     }
 
     // Mark as Completed
+    @Transactional
     public TaskResponseDTO markAsCompleted(Long id) {
         User user = getCurrentUser();
         Task task = taskRepository.findByUserAndId(user,id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));
@@ -164,6 +167,7 @@ public class TaskService {
     }
 
     // Change Priority
+    @Transactional
     public TaskResponseDTO changePriority(Long id, TaskPriority priority) {
         User user = getCurrentUser();
         Task task = taskRepository.findByUserAndId(user,id).orElseThrow(()->new TaskNotFoundException("Task with id "+id+" not found."));
@@ -173,9 +177,9 @@ public class TaskService {
     }
 
     // Get Overdue Tasks
-    public List<TaskResponseDTO> getOverdueTasks() {
+    public Page<TaskResponseDTO> getOverdueTasks(Pageable pageable) {
         User user = getCurrentUser();
-        List<Task> tasks = taskRepository.findByUserAndIsCompletedFalseAndDueDateBefore(user,LocalDate.now());
-        return tasks.stream().map(this::convertToDTO).toList();
+        Page<Task> tasks = taskRepository.findByUserAndIsCompletedFalseAndDueDateBefore(user,LocalDate.now(),pageable);
+        return tasks.map(this::convertToDTO);
     }
 }
