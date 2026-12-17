@@ -41,11 +41,11 @@ public class ExamService {
 
     //ExamRequestDTO to entity conversion
     private Exam convertToExamEntity(ExamRequestDTO request){
-        return new Exam(
-            request.getExamSubject(),
-            request.getExamType(),
-            request.getDueExamDate()
-        );
+        Exam exam = new Exam();
+        exam.setExamSubject(request.getExamSubject());
+        exam.setDueExamDate(request.getDueExamDate());
+        exam.setExamType(request.getExamType());
+        return exam;
     }
 
     //Helper Method

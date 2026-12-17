@@ -2,6 +2,15 @@ package com.studentplanner.planner.dto;
 
 import java.time.LocalDate;
 
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
 public class ExamResponseDTO {
     //Fields
     private Long id;
@@ -9,28 +18,4 @@ public class ExamResponseDTO {
     private String examType;
     private LocalDate dueExamDate;
 
-    //Default Constructor
-    public ExamResponseDTO(){}
-
-    //Parameterized Constructor
-    public ExamResponseDTO(Long id, String examSubject, String examType, LocalDate dueExamDate){
-        this.id=id;
-        this.examSubject=examSubject;
-        this.examType=examType;
-        this.dueExamDate=dueExamDate;
-    }
-
-    //Getters
-    public Long getId(){
-        return id;
-    }
-    public String getExamSubject(){
-        return examSubject;
-    }
-    public String getExamType(){
-        return examType;
-    }
-    public LocalDate getDueExamDate(){
-        return dueExamDate;
-    }
 }

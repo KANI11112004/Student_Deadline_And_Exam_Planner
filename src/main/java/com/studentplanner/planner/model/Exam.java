@@ -6,7 +6,17 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.ArrayList;
 
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+import lombok.Setter;
+import lombok.Getter;
+
+
 @Entity
+@AllArgsConstructor
+@NoArgsConstructor
+@Setter
+@Getter
 public class Exam {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,45 +31,6 @@ public class Exam {
 
     @OneToMany(mappedBy = "exam", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Task> tasks = new ArrayList<>();
-
-
-    //No-arg Constructor
-    public Exam(){}
-
-    //Parameterised Constructor
-    public Exam(String examSubject, String examType, LocalDate dueExamDate){
-        this.examSubject=examSubject;
-        this.examType=examType;
-        this.dueExamDate=dueExamDate;
-    }
-
-    //Getters
-    public Long getId(){
-        return id;
-    }
-    public String getExamSubject(){
-        return examSubject;
-    }
-    public String getExamType(){
-        return examType;
-    }
-    public LocalDate getDueExamDate(){
-        return dueExamDate;
-    }
-
-    //Setters
-    public void setExamSubject(String newSubject){
-        this.examSubject=newSubject;
-    }
-    public void setExamType(String newType){
-        this.examType=newType;
-    }
-    public void setDueExamDate(LocalDate newExamDate){
-        this.dueExamDate=newExamDate;
-    }
-    public void setUser(User user){
-        this.user = user;
-    }
 
     @Override
     public String toString(){

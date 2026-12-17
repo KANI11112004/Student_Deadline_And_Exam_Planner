@@ -1,8 +1,17 @@
 package com.studentplanner.planner.dto;
 
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Email;
 
+@AllArgsConstructor
+@NoArgsConstructor
+@Setter
+@Getter
 public class LoginRequestDTO {
     //Fields
     @Email(message = "Invalid email format")
@@ -11,28 +20,4 @@ public class LoginRequestDTO {
 
     @NotBlank(message = "Password cannot be empty")
     private String password;
-
-    //Constructors
-    public LoginRequestDTO(){}
-
-    public LoginRequestDTO(String email, String password){
-        this.email = email;
-        this.password = password;
-    }
-
-    //Getters and Setters
-    public String getEmail(){
-        return email;
-    }
-    public String getPassword(){
-        return password;
-    }
-
-    public void setEmail(String email){
-        this.email = email;
-    }
-    public void setPassword(String password){
-        this.password = password;
-    }
-
 }
