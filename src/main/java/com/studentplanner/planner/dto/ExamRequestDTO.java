@@ -14,7 +14,6 @@ import java.time.LocalDate;
 @Setter
 public class ExamRequestDTO {
     //Fields
-    private Long id;
     @NotBlank(message = "Exam subject cannot be blank.")
     private String examSubject;
     @NotBlank(message = "Exam type cannot be blank.")

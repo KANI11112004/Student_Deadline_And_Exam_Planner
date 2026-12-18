@@ -17,12 +17,14 @@ import com.studentplanner.planner.model.User;
 
 import com.studentplanner.planner.repository.ExamRepository;
 
+import jakarta.transaction.Transactional;
+
 import java.time.LocalDate;
 
 @Service
 public class ExamService {
 
-    private ExamRepository examRepository;
+    private final ExamRepository examRepository;
 
     //Constructor Injection
     public ExamService(ExamRepository examRepository){
@@ -61,6 +63,7 @@ public class ExamService {
     }
 
     //Add Exam
+    @Transactional
     public ExamResponseDTO addExam(ExamRequestDTO exam){
         Exam examEntity = convertToExamEntity(exam);
         validateExam(examEntity);
@@ -85,9 +88,10 @@ public class ExamService {
         return convertToExamResponseDTO(exam);
     }
     //Update Exam
+    @Transactional
     public ExamResponseDTO updateExam(Long id, ExamRequestDTO request){
         User user = getUser();
-        Exam exam = examRepository.findByUserAndId(user,id).orElseThrow(()-> new ExamNotFoundException("Exam with id "+id+ "not found."));
+        Exam exam = examRepository.findByUserAndId(user,id).orElseThrow(()-> new ExamNotFoundException("Exam with id "+id+ " not found."));
         
         exam.setExamSubject(request.getExamSubject());
         exam.setExamType(request.getExamType());
@@ -97,9 +101,10 @@ public class ExamService {
         return convertToExamResponseDTO(updatedExam);
     }
     //Delete Exam
+    @Transactional
     public void deleteExam(Long id){
         User user = getUser();
-        Exam exam = examRepository.findByUserAndId(user,id).orElseThrow(()-> new ExamNotFoundException("Exam with id "+id+ "not found."));
+        Exam exam = examRepository.findByUserAndId(user,id).orElseThrow(()-> new ExamNotFoundException("Exam with id "+id+ " not found."));
         examRepository.delete(exam);
     }
 }
