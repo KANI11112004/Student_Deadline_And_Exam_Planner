@@ -1,6 +1,8 @@
 package com.studentplanner.planner.exception;
 
+import lombok.Getter;
 
+@Getter
 public class ErrorResponse {
     
     private String timestamp;
@@ -11,15 +13,5 @@ public class ErrorResponse {
         this.timestamp = java.time.LocalDateTime.now().toString();
         this.status=status;
         this.message=message;
-    }
-
-    public String getTimestamp(){
-        return timestamp;
-    }
-    public int getStatus(){
-        return status;
-    }
-    public String getMessage(){
-        return message;
     }
 }

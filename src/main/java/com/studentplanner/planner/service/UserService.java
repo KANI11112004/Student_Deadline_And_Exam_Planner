@@ -7,7 +7,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import com.studentplanner.planner.repository.UserRepository;
 import com.studentplanner.planner.dto.UserRequestDTO;
 import com.studentplanner.planner.dto.LoginRequestDTO;
-import com.studentplanner.planner.exception.UserAreadyExistsException;
+import com.studentplanner.planner.exception.UserAlreadyExistsException;
 import com.studentplanner.planner.exception.InvalidCredentialsException;
 import com.studentplanner.planner.model.User;
 
@@ -27,7 +27,7 @@ public class UserService {
     public void registerUser(UserRequestDTO userDto){
 
         if(userRepository.existsByEmail(userDto.getEmail())){
-            throw new UserAreadyExistsException("Email already registered.");
+            throw new UserAlreadyExistsException("Email already registered.");
         }
         User user = new User();
 
