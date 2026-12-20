@@ -1,5 +1,6 @@
 package com.studentplanner.planner.controller;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
@@ -19,9 +20,9 @@ public class AuthController {
     }
 
     @PostMapping("/signup")
-    public String register(@Valid @RequestBody UserRequestDTO userdDto){
-        userService.registerUser(userdDto);
-        return "User registered successfully.";
+    public ResponseEntity<String> register(@Valid @RequestBody UserRequestDTO userDto){
+        userService.registerUser(userDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body("User registered successfully.");
     }
 
     @PostMapping("/login")

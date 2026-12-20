@@ -5,6 +5,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.studentplanner.planner.repository.UserRepository;
+
+import jakarta.transaction.Transactional;
+
 import com.studentplanner.planner.dto.UserRequestDTO;
 import com.studentplanner.planner.dto.LoginRequestDTO;
 import com.studentplanner.planner.exception.UserAlreadyExistsException;
@@ -14,9 +17,9 @@ import com.studentplanner.planner.model.User;
 @Service
 public class UserService {
     
-    private UserRepository userRepository;
-    private PasswordEncoder passwordEncoder;
-    private JwtService jwtService;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
     public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder, JwtService jwtService){
         this.userRepository = userRepository;
@@ -24,6 +27,7 @@ public class UserService {
         this.jwtService = jwtService;
     }
 
+    @Transactional
     public void registerUser(UserRequestDTO userDto){
 
         if(userRepository.existsByEmail(userDto.getEmail())){

@@ -18,6 +18,7 @@ public class UserRequestDTO {
     @NotBlank(message = "Name cannot be empty.")
     private String name;
     @Email(message = "Invalid email format.")
+    @NotBlank(message = "Email cannot be empty.")
     private String email;
     
     @NotBlank(message = "Password cannot be empty.")
