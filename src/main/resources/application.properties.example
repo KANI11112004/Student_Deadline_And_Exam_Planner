@@ -9,3 +9,6 @@ spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
 
 spring.jpa.properties.hibernate.format_sql=true
+
+jwt.secret=your_base64_encoded_secret_key_here
+jwt.expiration=3600000
