@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springdoc.core.annotations.ParameterObject;
 
 
 
@@ -32,7 +33,7 @@ public class TaskController {
     @GetMapping
     public Page<TaskResponseDTO> getTasks(@RequestParam(required = false)Boolean complete, 
     @RequestParam(required = false)TaskPriority priority,
-    @PageableDefault(size = 5) Pageable pageable){
+    @ParameterObject @PageableDefault(size = 5) Pageable pageable){
         return taskService.getTasks(complete,priority,pageable);
     }
 
@@ -68,7 +69,7 @@ public class TaskController {
 
     //Get Overdue tasks
     @GetMapping("/overdue")
-    public Page<TaskResponseDTO> getOverdueTasks(@PageableDefault(size=5) Pageable pageable){
+    public Page<TaskResponseDTO> getOverdueTasks(@ParameterObject @PageableDefault(size=5) Pageable pageable){
         return taskService.getOverdueTasks(pageable);
     }
 }

@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springdoc.core.annotations.ParameterObject;
 
 
 @RestController
@@ -30,7 +31,7 @@ public class ExamController {
 
     //Read All Exams
     @GetMapping
-    public Page<ExamResponseDTO> readAllExams(@PageableDefault(size = 5) Pageable pageable){
+    public Page<ExamResponseDTO> readAllExams(@ParameterObject @PageableDefault(size = 5) Pageable pageable){
         return examService.readAllExams(pageable);
     }
 
