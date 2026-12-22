@@ -19,8 +19,8 @@ import com.studentplanner.planner.model.User;
 
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
-    private JwtService jwtService;
-    private UserRepository userRepository;
+    private final JwtService jwtService;
+    private final UserRepository userRepository;
 
     public JwtAuthenticationFilter(JwtService jwtService, UserRepository userRepository) {
         this.jwtService = jwtService;
@@ -35,27 +35,32 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             filterChain.doFilter(request, response);
             return;
         }
-        final String authHeader = request.getHeader("Authorization");
+                final String authHeader = request.getHeader("Authorization");
         String token = null;
         String userName = null;
 
-        // Extract token
-        if (authHeader != null && authHeader.startsWith("Bearer")) {
-            token = authHeader.substring(7);
-            userName = jwtService.extractUsername(token);
-        }
-
-        // Validate token
-        if (userName != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-            User user = userRepository.findByEmail(userName).orElse(null);
-
-            if (user != null && jwtService.isTokenValid(token, userName)) {
-                UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(user, null,
-                        new ArrayList<>());
-
-                SecurityContextHolder.getContext().setAuthentication(authToken);
+        try {
+            // Extract token
+            if (authHeader != null && authHeader.startsWith("Bearer ")) {
+                token = authHeader.substring(7);
+                userName = jwtService.extractUsername(token);
             }
+
+            // Validate token
+            if (userName != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+                User user = userRepository.findByEmail(userName).orElse(null);
+
+                if (user != null && jwtService.isTokenValid(token, userName)) {
+                    UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(user, null,
+                            new ArrayList<>());
+
+                    SecurityContextHolder.getContext().setAuthentication(authToken);
+                }
+            }
+        } catch (Exception e) {
+            SecurityContextHolder.clearContext();
         }
+
 
         // Continue request
         filterChain.doFilter(request, response);
