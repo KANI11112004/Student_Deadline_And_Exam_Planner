@@ -1,51 +1,69 @@
-# 🎓 Student Deadline & Exam Planner (Backend)
+# 🎓 Student Deadline & Exam Planner API
+
 ![Java](https://img.shields.io/badge/Java-17-orange?style=for-the-badge&logo=java)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.x-green?style=for-the-badge&logo=springboot)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.2.5-green?style=for-the-badge&logo=springboot)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Data_Persistence-blue?style=for-the-badge&logo=postgresql)
-![Spring Security](https://img.shields.io/badge/Spring_Security-BCrypt-red?style=for-the-badge&logo=springsecurity)
+![Spring Security](https://img.shields.io/badge/Spring_Security-JWT-red?style=for-the-badge&logo=springsecurity)
 ![Swagger](https://img.shields.io/badge/Swagger-API_Docs-brightgreen?style=for-the-badge&logo=swagger)
+![Spring Data JPA](https://img.shields.io/badge/Spring_Data_JPA-Hibernate-59666C?style=for-the-badge&logo=hibernate)
+![JUnit 5](https://img.shields.io/badge/JUnit_5-Mockito-25A162?style=for-the-badge&logo=junit5)
 
-> **Strategic Academic Management.** A specialized backend engine designed to model the complex relationship between academic milestones and daily preparation tasks.
-
----
-
-## 🌟 Technical Highlights
-* **🛡️ Security First:** Integrated **Spring Security** with **BCrypt password hashing**. No plain-text passwords ever touch the database, ensuring industry-standard user privacy and security.
-* **🔗 Contextual Task Logic:** Implements a relational workflow where tasks can be standalone or strictly linked to specific exams, ensuring preparation is never "out of context."
-* **🍃 Optimized Fetching:** Strategic use of `FetchType.LAZY` and the **DTO Pattern** to prevent N+1 query problems and infinite JSON recursion during API calls.
-* **💾 Enterprise-Grade Storage:** Powered by **PostgreSQL**, utilizing robust relational features and ensuring data integrity through `Cascade.ALL` lifecycle management.
+A stateless RESTful backend built with **Java 17**, **Spring Boot 3.2.5**, and **PostgreSQL**, designed to help students manage daily standalone tasks alongside exam-linked preparation workflows with strict user-scoped security.
 
 ---
 
-## 🏗️ Architecture & Design
-This project follows a clean **N-Tier Architecture**, strictly decoupling the database layer from the client-facing REST API.
+## 💡 Problem & Solution
+Standard to-do apps treat every task in isolation, which does not reflect how students prepare for exams. While students have daily standalone tasks, exam preparation requires breaking down a major exam into smaller, trackable tasks.
 
-### 🗃️ Entity Relationship Deep Dive
-- **User Hub:** The root entity for all data, serving as the parent for both Exams and Tasks.
-- **Relational Integrity:** A specialized One-to-Many relationship between Exams and Tasks, allowing for an "Exam-Linked" preparation workflow.
-- **Atomic Operations:** The Service layer is designed to ensure that multi-table updates (like deleting an exam and its linked tasks) are completed as a single transactional unit.
+This API combines **standalone task tracking** with **relational exam-linked tasks**, priorities, overdue filtering, and pagination in a single secure backend.
+
+---
+
+## 📸 API Documentation & Testing Proof
+
+### 1. Interactive Swagger UI (OpenAPI 3)
+![Swagger UI Screenshot](docs/swagger-ui.png)
+
+### 2. Automated Unit Tests (JUnit 5 + Mockito)
+![JUnit Test Results](docs/junit-tests.png)
+
+---
+
+## ✨ Key Engineering Highlights
+* **Stateless JWT Authentication:** User registration and login secured with **Spring Security**, **BCrypt** password hashing, and signed **HS256 JWT tokens** validated per request via `OncePerRequestFilter`.
+* **User-Scoped Data Isolation:** Every task and exam operation resolves the authenticated user from `SecurityContextHolder` (`findByUser`, `findByUserAndId`), and user-scoped repository queries to prevent unauthorized cross-user data access.
+* **Layered Architecture & DTO Pattern:** Strict separation across `Controller → Service → Repository → Model`, decoupling PostgreSQL entities from API contracts using Request/Response DTOs and Jakarta Bean Validation.
+* **Pagination, Filtering & Partial Updates:** Supports Spring Data JPA `Pageable`, dynamic filtering by completion status and priority (`LOW`, `MEDIUM`, `HIGH`), overdue task queries, and `PATCH` endpoints.
+* **Global Exception Handling:** Centralized `@RestControllerAdvice` returning uniform JSON error payloads (`timestamp`, `status`, `message`) with accurate HTTP status codes (`400`, `401`, `404`, `500`).
+* **Automated Unit Testing & OpenAPI Docs:** Service-layer logic verified with **JUnit 5 & Mockito** and documented via **Swagger UI** with JWT Bearer authorization.
 
 ---
 
 ## 🛠️ Tech Stack
-- **Language:** Java 17
-- **Framework:** Spring Boot 3 + Spring Security
-- **Persistence:** Spring Data JPA + Hibernate
-- **Database:** PostgreSQL
-- **Documentation:** Swagger UI / OpenAPI 3
+* **Language & Framework:** Java 17, Spring Boot 3.2.5, Spring Web, Spring Data JPA (Hibernate)
+* **Security:** Spring Security, JJWT (JSON Web Tokens), BCrypt
+* **Database:** PostgreSQL
+* **Validation & Boilerplate:** Jakarta Bean Validation, Lombok
+* **Testing & Documentation:** JUnit 5, Mockito, Springdoc OpenAPI (Swagger UI)
 
 ---
 
-## 🗺️ Roadmap (Future Enhancements) 🚀
-- [ ] **Priority Engine:** An algorithm to automatically flag tasks as "High Priority" based on the proximity of their linked exam date.
-- [ ] **Progress Analytics:** API endpoints to calculate the percentage of preparation completed per exam.
-- [ ] **Email Automation:** Integration with JavaMailSender for automated 24-hour deadline reminders.
+## 🚀 Quick Start (Run Locally)
 
----
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/KANI11112004/Student_Deadline_And_Exam_Planner.git
+   cd Student_Deadline_And_Exam_Planner
+   ```
 
-## 🚦 Getting Started
-1. **Clone the Repo:** `git clone https://github.com/KANI11112004/Student_Deadline_And_Exam_Planner .git`
-2. **Configure Database:** Update `src/main/resources/application.properties` with your PostgreSQL connection string and credentials.
-3. **Build & Run:** ```bash
-   mvn spring-boot:run
-4. **Interactive Docs:** Explore the API endpoints at: http://localhost:8080/swagger-ui/index.html   
+2. **Configure PostgreSQL & JWT**
+   Copy `src/main/resources/application.properties.example` to `application.properties` and set your PostgreSQL URL, credentials, and Base64-encoded `jwt.secret`.
+
+3. **Run unit tests & start the server**
+   ```bash
+   .\mvnw.cmd test
+   .\mvnw.cmd spring-boot:run
+   ```
+
+4. **Explore APIs via Swagger UI**
+   Open `http://localhost:8080/swagger-ui/index.html` in your browser, register via `/auth/signup`, copy the token from `/auth/login`, and click **Authorize**.
